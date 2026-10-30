@@ -1,0 +1,12 @@
+AdVance website update — 21 October 2026
+
+What's included:
+- MAX promotional section and the four-plan layout, with the MAX card black and full-width below Free, Gold and Diamond.
+- One shared plan-aware campaign creator with tier-specific image limits and MAX-only destination URL.
+- Working CTA artwork color preview, branded no-image preview, and refreshed asset cache version.
+- Plan switching to MAX through the API action instead of the old portal's Gold/Diamond-only options.
+- Terms of Service, Impressum and Privacy footer links and pages.
+
+The real operator name, postal address and contact email are not available from the project. Replace the clearly marked placeholders in the Imprint and legal pages before public launch.
+
+Discord note: arbitrary hex colors are not supported for Discord's native link buttons. The selected color is used on the CTA in the generated image; the native URL button stays in Discord's supported link style.

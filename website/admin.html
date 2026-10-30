@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AdVance Control — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css?v=2026.10.30.1-suspensions-grants">
+</head>
+<body>
+  <div id="admin-auth" class="auth-screen" hidden>
+    <div class="auth-card">
+      <div class="brand-mark">A<span>V</span></div>
+      <p class="eyebrow">RESTRICTED CONTROL PLANE</p>
+      <h1 id="auth-title">AdVance Control</h1>
+      <p id="auth-copy">Sign in with the Discord account authorized for administration.</p>
+      <button id="admin-login" class="button primary full">Continue with Discord <span aria-hidden="true">↗</span></button>
+      <p id="auth-hint" class="muted small">Admin access is allowlisted on the server. The dashboard does not trust browser-only roles.</p>
+    </div>
+  </div>
+
+  <div id="admin-app" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/admin.html" aria-label="AdVance Control home"><span class="brand-mark small-mark">A<span>V</span></span><span><b>AdVance</b><small>CONTROL</small></span></a>
+      <div class="side-label">CONTROL PLANE</div>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="users"><span>♙</span> Users <i id="nav-user-count">—</i></button>
+        <button class="nav-item" data-view="servers"><span>◫</span> Servers</button>
+        <button class="nav-item" data-view="broadcasts"><span>↗</span> Global ads</button>
+        <button class="nav-item" data-view="reports"><span>⚑</span> Reports <i id="nav-report-count">0</i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span class="pulse-dot"></span><div><b>Admin session</b><small>Server-verified access</small></div></div>
+        <button id="admin-signout" class="nav-item signout"><span>↪</span> Sign out</button>
+        <a class="back-link" href="/">← Back to AdVance</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">ADVANCE / ADMINISTRATION</p><h1 id="view-title">Overview</h1></div>
+        <div class="top-actions"><span class="server-status"><span class="pulse-dot"></span> Protected</span><div class="admin-user"><div class="avatar">A</div><div><b id="admin-username">Admin</b><small id="admin-id">Discord account</small></div></div><button id="refresh-current" class="button ghost" title="Refresh data">↻ <span>Refresh</span></button></div>
+      </header>
+
+      <section id="view-overview" class="view active">
+        <div class="welcome-row"><div><h2>Control the network.</h2><p>Account moderation and announcements across opted-in AdVance servers.</p></div><div class="welcome-actions"><span class="live-pill"><span class="pulse-dot"></span> Live service state</span><button id="scan-network" class="button primary small" type="button"><span aria-hidden="true">⌕</span> Scan servers</button></div></div>
+        <div class="metric-grid" id="overview-metrics"><div class="skeleton metric"></div><div class="skeleton metric"></div><div class="skeleton metric"></div><div class="skeleton metric"></div><div class="skeleton metric"></div><div class="skeleton metric"></div></div>
+        <div id="network-scan" class="network-scan-panel" hidden><div class="scan-orbit"><span></span><i></i></div><div class="scan-copy"><b>Scanning connected servers…</b><small id="network-scan-copy">Checking bot connection, member counts, public channels and send permissions.</small><div class="scan-progress"><span></span></div></div></div>
+        <div class="two-col">
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Global broadcasts</h3></div><button class="text-button" data-goto="broadcasts">View all ↗</button></div><div id="overview-broadcasts" class="activity-list"><div class="empty">Loading activity…</div></div></section>
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">DELIVERY SAFETY</p><h3>Where messages go</h3></div><span class="icon-tile">✓</span></div><div class="rule-list"><div><span>01</span><div><b>Opted-in channels only</b><small>Only servers with a configured, enabled AdVance ad channel.</small></div></div><div><span>02</span><div><b>Live permission check</b><small>Channel visibility, bot access and member minimum are rechecked.</small></div></div><div><span>03</span><div><b>Delivery log</b><small>Successes and failures are recorded per server.</small></div></div></div></section>
+        </div>
+      </section>
+
+      <section id="view-users" class="view">
+        <div class="section-intro"><div><p class="eyebrow">ACCOUNT MODERATION</p><h2>Users</h2><p>Review accounts, grant Gold / Diamond / MAX access, and apply timed suspensions.</p></div><div class="search-wrap"><span>⌕</span><input id="user-search" type="search" placeholder="Search username, email, Discord ID…" autocomplete="off"></div></div>
+        <div class="panel table-panel"><div class="table-toolbar"><span id="users-result-count">Loading users…</span><div class="row-actions"><button class="button ghost small" id="users-prev" disabled>Previous</button><button class="button ghost small" id="users-next" disabled>Next</button><button class="button ghost small" id="users-refresh">Refresh list</button></div></div><div class="table-scroll"><table><thead><tr><th>User</th><th>Plan</th><th>Activity</th><th>Account status</th><th class="align-right">Action</th></tr></thead><tbody id="users-table"><tr><td colspan="5" class="empty">Loading users…</td></tr></tbody></table></div></div>
+      </section>
+
+      <section id="view-servers" class="view">
+        <div class="section-intro"><div><p class="eyebrow">NETWORK INVENTORY</p><h2>Servers</h2><p>Only enabled servers with a valid public ad channel can receive global broadcasts.</p></div><div class="search-wrap"><span>⌕</span><input id="server-search" type="search" placeholder="Search server or channel…" autocomplete="off"></div></div>
+        <div class="panel table-panel"><div class="table-toolbar"><span id="servers-result-count">Loading servers…</span><button class="button ghost small" id="servers-refresh">Refresh list</button></div><div class="table-scroll"><table><thead><tr><th>Server</th><th>Members</th><th>Ad channel</th><th>Bot connection</th><th>Broadcast eligibility</th></tr></thead><tbody id="servers-table"><tr><td colspan="5" class="empty">Loading servers…</td></tr></tbody></table></div></div>
+      </section>
+
+      <section id="view-broadcasts" class="view">
+        <div class="section-intro"><div><p class="eyebrow">NETWORK ANNOUNCEMENTS</p><h2>Global ads</h2><p>Publish a network-wide message to eligible, opted-in AdVance ad channels. Media supports images and short videos.</p></div><span class="recipient-pill"><span class="pulse-dot"></span> Eligible servers only</span></div>
+        <div class="broadcast-layout">
+          <section class="panel composer-panel"><div class="panel-head"><div><p class="eyebrow">NEW BROADCAST</p><h3>Compose announcement</h3></div><span class="icon-tile">↗</span></div>
+            <form id="broadcast-form">
+              <label class="field"><span>Headline</span><input id="broadcast-title" name="title" maxlength="100" placeholder="What should server members see?" required></label>
+              <label class="field"><span>Message</span><textarea id="broadcast-description" name="description" rows="5" maxlength="1600" placeholder="Write a clear announcement…" required></textarea><small>Keep it under 1,600 characters. @everyone and other mentions are disabled.</small></label>
+              <label class="field"><span>Image or video <em>Optional · 24 MB max</em></span><input id="broadcast-media" name="media" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/quicktime"><small id="media-file-info">PNG, JPG, WEBP, GIF, MP4, WEBM or MOV. Discord server upload limits may be lower.</small></label>
+              <div class="media-preview" id="media-preview" hidden></div>
+              <div class="field-grid"><label class="field"><span>Button label <em>Optional</em></span><input id="broadcast-cta-label" maxlength="24" placeholder="Visit website"></label><label class="field"><span>Button URL <em>Optional</em></span><input id="broadcast-cta-url" type="url" placeholder="https://example.com"></label></div>
+              <div class="broadcast-warning"><span>ⓘ</span><p>This sends one message to every eligible server that opted in to AdVance. It will not post into arbitrary channels or disabled servers.</p></div>
+              <button id="broadcast-submit" class="button primary full" type="submit">Review & publish <span aria-hidden="true">↗</span></button>
+              <p id="broadcast-form-status" class="form-status" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="panel history-panel"><div class="panel-head"><div><p class="eyebrow">DELIVERY HISTORY</p><h3>Recent broadcasts</h3></div><button class="button ghost small" id="broadcasts-refresh">Refresh</button></div><div id="broadcast-history" class="history-list"><div class="empty">Loading broadcasts…</div></div><div id="delivery-details" class="delivery-details" hidden></div></section>
+        </div>
+      </section>
+
+
+      <section id="view-reports" class="view">
+        <div class="section-intro"><div><p class="eyebrow">SAFETY & MODERATION</p><h2>Ad reports</h2><p>Every report includes the submitted reason, ad creative, creator, reporter and exact Discord placement.</p></div><div class="row-actions"><select id="reports-filter" aria-label="Filter reports"><option value="open">Open reports</option><option value="all">All reports</option><option value="reviewed">Reviewed</option><option value="dismissed">Dismissed</option></select><button class="button ghost small" id="reports-refresh">Refresh reports</button></div></div>
+        <div id="reports-summary" class="report-summary"></div>
+        <div id="reports-list" class="reports-list"><div class="empty">Select Reports to load moderation cases.</div></div>
+      </section>
+      <footer class="admin-footer"><span>AdVance Control Plane</span><span>Restricted · Server-side authorization</span><span>© 2026 AdVance</span></footer>
+    </main>
+  </div>
+  <div id="user-admin-modal" class="admin-modal" hidden>
+    <section class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="user-action-title">
+      <div class="admin-modal-head"><div><p class="eyebrow">ACCOUNT CONTROL</p><h2 id="user-action-title">Manage account</h2></div><button id="user-action-close" class="modal-close" type="button" aria-label="Close">×</button></div>
+      <p id="user-action-user" class="modal-user-id"></p>
+      <p id="user-action-copy" class="modal-copy"></p>
+      <div id="grant-action-fields" class="modal-fields" hidden>
+        <label class="field"><span>Subscription plan</span><select id="grant-plan"><option value="gold">Gold · €2.99/mo</option><option value="diamond">Diamond · €5.99/mo</option><option value="max">MAX · €7.99/mo</option></select></label>
+      </div>
+      <div id="suspend-action-fields" class="modal-fields" hidden>
+        <label class="field"><span>Suspension duration</span></label>
+      </div>
+      <div id="user-action-durations" class="duration-choices"></div>
+      <label id="user-action-reason-wrap" class="field modal-reason"><span>Reason shown to the user</span><textarea id="user-action-reason" rows="3" maxlength="500" placeholder="Reason for this suspension"></textarea></label>
+      <p id="user-action-status" class="modal-status" aria-live="polite"></p>
+      <div class="modal-footer"><button id="user-action-cancel" class="button ghost" type="button">Cancel</button><button id="user-action-submit" class="button primary" type="button">Confirm</button></div>
+    </section>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="/config.js?v=2026.10.30.1"></script>
+  <script src="/admin.js?v=2026.10.30.1-suspensions-grants"></script>
+</body>
+</html>

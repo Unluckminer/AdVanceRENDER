@@ -1,0 +1,9 @@
+.env
+*.db
+__pycache__/
+.venv/
+.env.*
+!.env.example
+*.dump
+advance-neon.dump
+advance-supabase.dump

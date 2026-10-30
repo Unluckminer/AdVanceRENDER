@@ -1,0 +1,82 @@
+services:
+  - type: web
+    name: advance-api-bot
+    runtime: python
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        value: "https://advance-iom8.onrender.com/auth/callback"
+      - key: WEB_BASE_URL
+        value: "https://dashboard.advancebot.workers.dev"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SESSION_TTL_DAYS
+        value: "30"
+      - key: DB_PATH
+        value: data/advance.db
+      - key: SUPABASE_DB_URL
+        sync: false
+      - key: REQUIRE_PERSISTENT_DATABASE
+        value: "1"
+      - key: WISPBYTE_RELAY_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: TURNSTILE_ALLOWED_HOSTNAMES
+        value: "dashboard.advancebot.workers.dev"
+      - key: ADMIN_DISCORD_IDS
+        sync: false
+      - key: DISCORD_ENABLE_MEMBERS_INTENT
+        value: "0"
+      - key: DISCORD_ENABLE_PRESENCE_INTENT
+        value: "0"
+      - key: STRIPE_CURRENCY
+        value: "eur"
+      - key: PRIVATE_AD_BASE_CENTS
+        value: "49"
+      - key: PRIVATE_AD_PER_100_CENTS
+        value: "25"
+      - key: UPLOAD_DIR
+        value: data/uploads
+      - key: HOST
+        value: 0.0.0.0
+      - key: SERVE_FRONTEND
+        value: "0"
+      - key: API_BASE_URL
+        value: "https://advance-iom8.onrender.com"
+      - key: MIN_MEMBERS
+        value: "50"
+      - key: GOLD_MAX_REACH_MULTIPLIER
+        value: "2.5"
+      - key: DIAMOND_MAX_REACH_MULTIPLIER
+        value: "3"
+      - key: MAX_MAX_REACH_MULTIPLIER
+        value: "3.5"
+      - key: FREE_MAX_REACH_MULTIPLIER
+        value: "2"
+      - key: GOLD_PRICE_CENTS
+        value: "299"
+      - key: DIAMOND_PRICE_CENTS
+        value: "599"
+      - key: MAX_PRICE_CENTS
+        value: "799"
+      - key: BOT_INVITE_URL
+        value: "https://discord.com/oauth2/authorize?client_id=1555231607432945806&permissions=2147601409&integration_type=0&scope=bot%20applications.commands"
+
+# Optional privileged Discord intents for admin online-member metrics. Enable intents in Discord Developer Portal first.
