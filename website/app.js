@@ -1221,7 +1221,7 @@ function showAuthErrorFromUrl() {
     const overlay = document.createElement("div");
     overlay.className = "suspension-notice-backdrop";
     overlay.id = "suspensionNotice";
-    overlay.innerHTML = `<section class="suspension-notice" role="dialog" aria-modal="true" aria-labelledby="suspensionNoticeTitle"><div class="suspension-notice-icon" aria-hidden="true">!</div><span class="eyebrow">ACCOUNT ACCESS</span><h2 id="suspensionNoticeTitle">Your account is suspended</h2><p>Sign-in is temporarily unavailable for this AdVance account.</p><div class="suspension-notice-detail"><b>Reason</b><span>${esc(reason)}</span></div><div class="suspension-notice-detail"><b>Duration</b><span>${esc(untilText)}</span></div><p class="suspension-notice-help">Need help? Contact AdVance support and include your Discord account ID.</p><button class="btn btn-primary" type="button" onclick="document.getElementById('suspensionNotice')?.remove()">Back to AdVance</button></section>`;
+    overlay.innerHTML = `<section class="suspension-notice" role="dialog" aria-modal="true" aria-labelledby="suspensionNoticeTitle"><div class="suspension-notice-icon" aria-hidden="true">!</div><span class="eyebrow">ACCOUNT ACCESS</span><h2 id="suspensionNoticeTitle">Your account is suspended):</h2><p></p><div class="suspension-notice-detail"><b>Reason</b><span>${esc(reason)}</span></div><div class="suspension-notice-detail"><b>Duration</b><span>${esc(untilText)}</span></div><p class="suspension-notice-help">Need help? Contact AdVance support and include your Discord account ID.</p><button class="btn btn-primary" type="button" onclick="document.getElementById('suspensionNotice')?.remove()">Back to AdVance</button></section>`;
     document.body.appendChild(overlay);
     return;
   }

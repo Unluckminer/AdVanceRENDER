@@ -80,7 +80,7 @@ async def require_admin(request: Request):
     if not user:
         raise HTTPException(401, "Sign in with your authorized Discord admin account to continue.")
     if str(user.get("discord_user_id")) not in configured_admin_ids():
-        raise HTTPException(403, "Admin access is not enabled for this Discord account. Add your Discord user ID to ADMIN_DISCORD_IDS in Render.")
+        raise HTTPException(403, "Admin access is not enabled for this Discord account.")
     return user
 
 class ChannelBody(BaseModel): channel_id:str

@@ -315,7 +315,7 @@
       });
       setView("overview");
     } catch (e) {
-      if (e.status === 403) { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); showAuth("Admin access required", e.message, "Set ADMIN_DISCORD_IDS in the Render environment to the Discord user ID(s) that should administer AdVance, then redeploy."); }
+      if (e.status === 403) { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); showAuth("Admin access required", e.message, ""); }
       else if (e.status === 401) showAuth("AdVance Control", "Sign in with the Discord account authorized for administration.");
       else showAuth("Admin service unavailable", e.message, "Check whether the AdVance API is awake on Render and try again.");
     }
