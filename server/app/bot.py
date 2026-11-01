@@ -826,7 +826,7 @@ async def _create_ad_from_modal(interaction, values: dict, attachments, bypass_l
         from .config import WEB_BASE_URL
         await interaction.followup.send(
             f"✅ **AdVance #{campaign_id} is live.**\nDistributed across **{result['partner_count']}** partner servers for about **{result['target_audience']:,}** audience (requested {requested:,})."
-            f"\n\n🔗 Manage images, layout and premium creative controls privately in your AdVance workspace: {WEB_BASE_URL}/#/create",
+            f"\n\n🔗 Create ads easier and track your data in our dashboard: {WEB_BASE_URL}/#/create",
             ephemeral=True,
         )
     except ValueError as exc:
