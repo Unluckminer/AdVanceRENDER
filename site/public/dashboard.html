@@ -86,7 +86,7 @@ let ME,CSRF,CFG,G,PLANS;
 async function api(p,o={}){
  const m=o.method||'GET',h={};if(m!=='GET')h['X-CSRF-Token']=CSRF;if(o.body!==undefined)h['Content-Type']='application/json';
  const r=await fetch(p,{method:m,credentials:'include',headers:h,body:o.body!==undefined?JSON.stringify(o.body):undefined});
- if(r.status===401){location.href='/';throw new Error('auth')}
+ if(r.status===401){location.href='/?login=1';throw new Error('auth')}
  let d=null;try{d=await r.json()}catch{}
  if(!r.ok){const e=new Error((d&&typeof d.detail==='string'&&d.detail)||'HTTP '+r.status);e.detail=d&&d.detail;throw e}
  return d}
@@ -98,7 +98,7 @@ const views={};let ADS={},APM={};
 
 /* ---------- Shell ---------- */
 function shell(){
- const items=[['overview','Übersicht'],['ads','Anzeigen'],['private','Private Ads'],['stats','Statistiken'],['account','Konto & Plan']];if(ME.is_admin)items.push(['admin','Admin']);
+ const items=[['overview','Übersicht'],['ads','Anzeigen'],['private','Private Ads'],['studio','Creative Studio'],['stats','Statistiken'],['account','Konto & Plan']];if(ME.is_admin)items.push(['admin','Admin']);
  $('#app').innerHTML=`<div class="app"><nav class="side"><a class="logo" href="/"><b>AV</b><span>AdVance</span></a>${items.map(i=>`<a class="n" href="#/${i[0]}" data-r="${i[0]}">${i[1]}</a>`).join('')}<div class="sp"></div><div class="mut" style="padding:8px 12px;font-size:.85rem">${esc(ME.username)}<br><span class="pill">${esc(ME.plan_info.name)}</span></div></nav><main id="main"></main></div>`}
 async function render(){
  const r=(location.hash.replace(/^#\//,'')||'overview').split('?')[0];
@@ -138,6 +138,14 @@ function adCard(a){
  <button class="btn s d" data-act="del">Löschen</button></div></div></div>`}
 views.ads=()=>adsView(false);views.private=()=>adsView(true);
 
+/* ---------- Creative Studio ---------- */
+views.studio=async()=>{
+ G=await api('/api/guilds');
+ if(!has('creative_studio')){main(`<h1>Creative Studio</h1><div class="card"><b>Ab DIAMOND verfügbar.</b><ul style="margin:12px 0 16px 18px"><li>Großer Vollbild-Editor mit sofortiger Vorschau</li><li>Fettschrift und Zitat-Stil für die Beschreibung</li><li>Headline oben oder unten</li><li>Bis zu 5 Bilder: verschieben, entfernen, groß ansehen</li></ul><a class="btn" href="#/account">Pläne ansehen</a></div><p class="mut" style="margin-top:12px;font-size:.85rem">In Discord geht es mit <code>/studio</code>.</p>`);return}
+ const ads=await api('/api/ads?private=false');ADS={};ads.forEach(a=>ADS[a.id]=a);APM={};
+ main(`<div class="row sb"><h1>Creative Studio</h1><button class="btn" data-act="new" data-priv="false">+ Neue Anzeige im Studio</button></div><p class="mut" style="margin:-8px 0 16px">Vollbild-Editor mit Live-Vorschau. Wähle eine Anzeige zum Bearbeiten oder starte eine neue. In Discord öffnest du es mit <code>/studio</code>.</p>${ads.map(adCard).join('')||'<div class="card mut">Noch keine Anzeigen.</div>'}`);
+ if(location.hash.includes('new=1')){history.replaceState(null,'','#/studio');window._newPriv=false;openEditor(null)}};
+
 /* ---------- Statistiken ---------- */
 views.stats=async()=>{
  const [s,ads]=await Promise.all([api('/api/stats'),api('/api/ads?private=false')]);
@@ -157,6 +165,7 @@ views.account=async()=>{
  return `<div class="card plan ${k} ${cur?'cur':''}"><b>${esc(p.name)}</b><div class="pr">${p.price_cents?(p.price_cents/100).toFixed(2).replace('.',',')+' €':'0 €'}<small class="mut" style="font-size:.8rem"> / Monat</small></div><ul>${planFeat(p).map(f=>`<li>✓ ${esc(f)}</li>`).join('')}</ul>
  ${cur?'<button class="btn g" disabled>Aktueller Plan</button>':k==='free'?(ME.plan!=='free'?'<button class="btn g" data-act="portal">Im Billing Portal kündigen</button>':''):`<button class="btn ${k==='max'?'g':''}" data-act="checkout" data-plan="${k}">${ME.plan==='free'?'Upgrade':'Wechseln'}</button>`}</div>`}).join('')}</div>
  <h2>Verbundene Server</h2><div class="card">${G.guilds.length?G.guilds.map(x=>`<div class="row sb" style="padding:8px 0;border-bottom:1px solid var(--bd)"><div><b>${esc(x.name)}</b> <span class="mut">${fmt(x.member_count)} Mitglieder</span>${x.problems&&x.problems.length?`<div class="mut" style="font-size:.82rem">${x.problems.map(esc).join(' · ')}</div>`:''}</div><span class="tag ${x.banned?'':x.enabled?'active':'paused'}">${x.banned?'Gesperrt':x.enabled?'Im Netzwerk':'Nicht aktiv'}</span></div>`).join(''):'<span class="mut">Keine Server gefunden, auf denen du Manage-Server-Rechte hast und der Bot ist.</span>'}
+ <p class="mut" style="margin-top:12px;font-size:.85rem">Mitgliederzahl und Einrichtung werden alle 5 Minuten geprüft. Nach Änderungen kannst du sofort neu scannen.</p><p style="margin-top:8px"><button class="btn g" data-act="rescan">Server neu scannen</button></p>
  ${CFG.invite_url?`<p style="margin-top:12px"><a class="btn g" href="${esc(CFG.invite_url)}" target="_blank" rel="noopener">Bot zu einem Server einladen</a></p>`:''}</div>
  <h2>Sicherheit</h2><div class="card mut">Du bist über Discord angemeldet (OAuth2). Sitzungen sind geschützt und laufen automatisch ab. Mit „Abmelden“ beendest du die Sitzung sofort.</div>`)};
 
@@ -166,7 +175,7 @@ views.admin=async()=>{
  const T=[['stats','Statistik'],['servers','Server'],['ads','Anzeigen'],['reports','Reports'],['closed','Geschlossen'],['audit','Audit-Log']];
  let b='';
  if(ATAB==='stats'){const s=await api('/api/admin/stats');b=`<div class="grid">${stat('Server',s.servers)}${stat('Aktive Server',s.active_servers)}${stat('Gesperrte Server',s.banned_servers)}${stat('Aktive Anzeigen',s.active_ads)}${stat('Veröffentlichungen',fmt(s.publications))}${stat('Geschätzte Reichweite',fmt(s.estimated_reach))}${stat('Online (5 Min)',s.online_users)}${stat('Offene Reports',s.open_reports)}</div>`}
- if(ATAB==='servers'){const g=await api('/api/admin/guilds');b=`<div class="card" style="overflow:auto"><table><tr><th>Server</th><th>Mitglieder</th><th>Status</th><th>Letzter Scan</th><th></th></tr>${g.map(x=>`<tr><td>${esc(x.name)}<br><span class="mut" style="font-size:.75rem">${x.guild_id}</span></td><td>${fmt(x.member_count)}</td><td>${x.banned?'Gesperrt':!x.bot_present?'Bot fehlt':x.enabled?'Aktiv':esc((x.problems||[]).join(' · '))||'Inaktiv'}</td><td>${dt(x.last_scan)}</td><td><button class="btn s ${x.banned?'g':'d'}" data-act="gban" data-id="${x.guild_id}" data-b="${!x.banned}">${x.banned?'Entsperren':'Sperren'}</button></td></tr>`).join('')}</table></div>`}
+ if(ATAB==='servers'){const g=await api('/api/admin/guilds');b=`<p><button class="btn s" data-act="arescan">Alle Server neu scannen</button></p><div class="card" style="overflow:auto"><table><tr><th>Server</th><th>Mitglieder</th><th>Status</th><th>Letzter Scan</th><th></th></tr>${g.map(x=>`<tr><td>${esc(x.name)}<br><span class="mut" style="font-size:.75rem">${x.guild_id}</span></td><td>${fmt(x.member_count)}</td><td>${x.banned?'Gesperrt':!x.bot_present?'Bot fehlt':x.enabled?'Aktiv':esc((x.problems||[]).join(' · '))||'Inaktiv'}</td><td>${dt(x.last_scan)}</td><td><button class="btn s ${x.banned?'g':'d'}" data-act="gban" data-id="${x.guild_id}" data-b="${!x.banned}">${x.banned?'Entsperren':'Sperren'}</button></td></tr>`).join('')}</table></div>`}
  if(ATAB==='ads'){const a=await api('/api/admin/ads?q='+encodeURIComponent(window._aq||''));b=`<div class="row" style="margin-bottom:12px"><input id="aq" placeholder="Suchen (Text oder ID)" value="${esc(window._aq||'')}" style="max-width:320px"><button class="btn" data-act="asearch">Suchen</button></div>${a.map(x=>`<div class="card ad"><div style="flex:1"><b>#${x.id} ${esc(x.headline)}</b> <span class="tag ${x.status}">${ST[x.status]||x.status}</span><p class="mut" style="white-space:pre-wrap">${esc(x.description)}</p>${(x.images||[]).map(u=>`<img class="th" style="width:60px;height:60px;margin-right:6px" src="${esc(u)}" data-act="zoom" alt="">`).join('')}<br><button class="btn s d" data-act="aremove" data-id="${x.id}">Entfernen</button></div></div>`).join('')||'<div class="card mut">Keine Treffer.</div>'}`}
  if(ATAB==='reports'||ATAB==='closed'){const r=await api('/api/admin/reports?status='+(ATAB==='closed'?'closed':'open'));b=r.map(x=>`<div class="card ad"><div style="flex:1"><b>Report #${x.id}</b> · ${dt(x.created_at)}<br><b>Grund:</b> ${esc(x.reason)} ${x.details?`<br><span class="mut">${esc(x.details)}</span>`:''}<br><span class="mut" style="font-size:.85rem">Anzeige #${x.ad_id??'–'} „${esc(x.headline||'gelöscht')}“ · Melder ${x.reporter_discord_id} · Ursprung ${x.origin_guild_id??'–'} · Ziel ${x.target_guild_id??'–'} · Kanal ${x.channel_id??'–'}</span>
  ${ATAB==='closed'?`<br><span class="tag">${esc(x.resolution)}</span>`:`<div class="row" style="margin-top:8px"><button class="btn s g" data-act="rclose" data-id="${x.id}" data-a="dismiss">Verwerfen</button><button class="btn s d" data-act="rclose" data-id="${x.id}" data-a="remove_ad">Anzeige entfernen</button><button class="btn s d" data-act="rclose" data-id="${x.id}" data-a="ban_guild">Ursprungsserver sperren</button></div>`}</div></div>`).join('')||'<div class="card mut">Keine Reports.</div>'}
@@ -224,6 +233,8 @@ function openEditor(ad){
 const adId=el=>el.closest('[data-id]').dataset.id;
 const ACT={
  reload:()=>render(),
+ rescan:async()=>{const r=await api('/api/guilds/rescan',{method:'POST'});toast(r.scanned?`${r.scanned} Server neu geprüft.`:'Kein Server gefunden, auf dem der Bot ist.');render()},
+ arescan:async()=>{const r=await api('/api/admin/rescan',{method:'POST'});toast(`${r.scanned} Server gescannt.`);render()},
  zoom:el=>{$('#lb img').src=el.src;$('#lb').classList.add('on')},
  new:el=>{G&&(window._newPriv=el.dataset.priv==='true');openEditor(null)},
  edit:el=>openEditor(ADS[adId(el)]),

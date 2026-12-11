@@ -86,7 +86,7 @@ async def scheduler():
                         wait = e.retry_after or a["interval_minutes"] * 60
                         await c.execute("UPDATE autopublish SET last_error=$2, next_run=now()+make_interval(secs => $3) WHERE id=$1", a["id"], e.msg, float(wait))
             tick += 1
-            if tick % 60 == 0:  # ca. alle 30 Min
+            if tick % 10 == 0:  # ca. alle 5 Min (Mitgliederzahlen aktuell halten)
                 for g in list(bot.guilds): await refresh_guild(g)
                 await db.pool.execute("DELETE FROM sessions WHERE expires_at<now()")
         except Exception:

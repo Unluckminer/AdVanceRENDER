@@ -59,3 +59,15 @@ async def ap_toggle(ad_id: int, action: str, u=Depends(current_user)):
 @router.delete("/autopublish/{ad_id}")
 async def ap_delete(ad_id: int, u=Depends(current_user)):
     await db.pool.execute("DELETE FROM autopublish WHERE ad_id=$1 AND user_id=$2", ad_id, u["discord_id"]); return {"ok": True}
+
+
+@router.post("/guilds/rescan")
+async def rescan(u=Depends(current_user)):
+    """Liest Mitgliederzahl, Kanal, Rechte und Rolle sofort neu ein."""
+    from ..bot import bot, refresh_guild
+    ids = [r["guild_id"] for r in await db.pool.fetch("SELECT g.guild_id FROM user_guilds ug JOIN guilds g USING (guild_id) WHERE ug.user_id=$1 AND ug.can_manage AND g.bot_present", u["discord_id"])]
+    n = 0
+    for gid in ids:
+        g = bot.get_guild(gid)
+        if g: await refresh_guild(g); n += 1
+    return {"scanned": n}

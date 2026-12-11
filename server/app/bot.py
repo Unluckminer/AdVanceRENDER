@@ -147,14 +147,14 @@ class AdModal(discord.ui.Modal, title="Neue Anzeige"):
     btn_label = discord.ui.TextInput(label="Button-Text (optional)", required=False, max_length=32)
     btn_url = discord.ui.TextInput(label="Button-Link https:// (optional)", required=False, max_length=300)
     image = discord.ui.TextInput(label="Bild-URL https:// (optional)", required=False, max_length=400)
-    def __init__(self, badge, color): super().__init__(); self.badge, self.color = badge, color
+    def __init__(self, badge, color, size="normal", layout=None): super().__init__(); self.badge, self.color, self.size, self.layout = badge, color, size, layout
     async def on_submit(self, i: discord.Interaction):
         url, img, lbl = str(self.btn_url).strip(), str(self.image).strip(), str(self.btn_label).strip()
         if (url and not url.startswith("https://")) or (img and not img.startswith("https://")) or (url and not lbl) or (lbl and not url):
             return await i.response.send_message("Button braucht Text UND https-Link; Bild muss eine https-URL sein.", ephemeral=True)
-        ad_id = await db.pool.fetchval("""INSERT INTO ads(owner_id,guild_id,headline,description,badge,images,button_label,button_url,button_color)
-            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id""", i.user.id, i.guild_id, str(self.headline), str(self.description), self.badge,
-            [img] if img else [], lbl or None, url or None, self.color)
+        ad_id = await db.pool.fetchval("""INSERT INTO ads(owner_id,guild_id,headline,description,badge,images,button_label,button_url,button_color,text_size,layout)
+            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id""", i.user.id, i.guild_id, str(self.headline), str(self.description), self.badge,
+            [img] if img else [], lbl or None, url or None, self.color, self.size, self.layout)
         await i.response.send_message(f"Anzeige #{ad_id} gespeichert.", view=PublishView(i.user.id, ad_id), ephemeral=True)
 
 class PublishView(discord.ui.View):
@@ -167,15 +167,34 @@ class PublishView(discord.ui.View):
         except ads_svc.PushError as e: msg = e.msg
         await i.response.send_message(msg, ephemeral=True)
 
-@tree.command(name="adcreate", description="Create a new ad")
+def _ch(*vals): return [app_commands.Choice(name=v.title(), value=v) for v in vals]
+
+@tree.command(name="adcreate", description="Create a new ad (Gold+: text size, Diamond+: Creative Studio options)")
 @app_commands.guild_only()
-@app_commands.choices(badge=[app_commands.Choice(name=b, value=b) for b in BADGES],
-                      button_color=[app_commands.Choice(name=c.title(), value=c) for c in COLORS])
-async def adcreate(i: discord.Interaction, badge: app_commands.Choice[str] | None = None, button_color: app_commands.Choice[str] | None = None):
-    if not await db.pool.fetchval("SELECT 1 FROM users WHERE discord_id=$1", i.user.id):
-        return await i.response.send_message(f"Bitte zuerst anmelden: {FRONTEND_URL} (/ad-register)", ephemeral=True)
+@app_commands.choices(badge=[app_commands.Choice(name=b, value=b) for b in BADGES], text_size=_ch("small", "normal", "large"),
+                      desc_style=_ch("normal", "bold", "quote"), headline_position=_ch("top", "bottom"))
+async def adcreate(i: discord.Interaction, badge: app_commands.Choice[str] | None = None, text_size: app_commands.Choice[str] | None = None,
+                   desc_style: app_commands.Choice[str] | None = None, headline_position: app_commands.Choice[str] | None = None):
+    u = await db.pool.fetchrow("SELECT plan FROM users WHERE discord_id=$1", i.user.id)
+    if not u: return await i.response.send_message(f"Bitte zuerst anmelden: {FRONTEND_URL} (Start with Discord), danach nochmal /adcreate.", ephemeral=True)
     if not await is_guild_admin(i): return await deny(i)
-    await i.response.send_modal(AdModal(badge.value if badge else None, button_color.value if button_color else "blurple"))
+    feats = PLANS[u["plan"]]["features"]
+    size = text_size.value if text_size else "normal"
+    lay = {}
+    if desc_style and desc_style.value != "normal": lay["desc_style"] = desc_style.value
+    if headline_position and headline_position.value != "top": lay["headline_position"] = headline_position.value
+    if size != "normal" and "text_size" not in feats: return await i.response.send_message("Die Textgroesse gibt es ab GOLD. Du kannst die Anzeige ohne diese Option erstellen.", ephemeral=True)
+    if lay and "creative_studio" not in feats: return await i.response.send_message("Fett, Zitat-Stil und Headline-Position (Creative Studio) gibt es ab DIAMOND. Lass die Optionen weg oder upgrade im Dashboard.", ephemeral=True)
+    await i.response.send_modal(AdModal(badge.value if badge else None, "blurple", size, lay or None))
+
+@tree.command(name="studio", description="Open the Creative Studio in the dashboard (Diamond and MAX)")
+async def studio(i: discord.Interaction):
+    u = await db.pool.fetchrow("SELECT plan FROM users WHERE discord_id=$1", i.user.id)
+    if not u: return await i.response.send_message(f"Bitte zuerst anmelden: {FRONTEND_URL}", ephemeral=True)
+    if "creative_studio" not in PLANS[u["plan"]]["features"]:
+        return await i.response.send_message(f"Das Creative Studio gibt es ab DIAMOND. Dein Plan: {PLANS[u['plan']]['name']}. Upgrade: {FRONTEND_URL}/dashboard#/account", ephemeral=True)
+    v = discord.ui.View(); v.add_item(discord.ui.Button(label="Creative Studio oeffnen", url=f"{FRONTEND_URL}/dashboard#/studio?new=1"))
+    await i.response.send_message("Dein Creative Studio ist bereit:", view=v, ephemeral=True)
 
 @tree.command(name="autopublish", description="MAX only: manage automatic publishing")
 @app_commands.choices(action=[app_commands.Choice(name=a, value=a) for a in ("start", "pause", "resume", "stop")])

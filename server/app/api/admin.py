@@ -61,3 +61,11 @@ async def close_report(rid: int, b: CloseIn, a=Depends(require_admin)):
 @router.get("/audit")
 async def audit(a=Depends(require_admin)):
     return [ser(r) for r in await db.pool.fetch("SELECT * FROM audit_log ORDER BY id DESC LIMIT 200")]
+
+
+@router.post("/rescan")
+async def rescan_all(a=Depends(require_admin)):
+    from ..bot import bot, refresh_guild
+    n = 0
+    for g in list(bot.guilds): await refresh_guild(g); n += 1
+    await db.audit(a["discord_id"], "rescan_all", None, {"servers": n}); return {"scanned": n}

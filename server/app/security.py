@@ -7,6 +7,8 @@ from starlette.responses import JSONResponse
 from . import database as db
 from .config import SESSION_SECRET, SESSION_TTL_DAYS, TURNSTILE_SECRET_KEY, ADMIN_IDS
 
+import logging
+log = logging.getLogger("advance.security")
 COOKIE = "adv_session"
 
 def client_ip(request: Request) -> str:
@@ -44,8 +46,11 @@ async def verify_turnstile(token: str, ip: str) -> bool:
     try:
         async with httpx.AsyncClient(timeout=8) as c:
             r = await c.post("https://challenges.cloudflare.com/turnstile/v0/siteverify", data={"secret": TURNSTILE_SECRET_KEY, "response": token, "remoteip": ip})
-        return bool(r.json().get("success"))
-    except Exception:
+        d = r.json()
+        if not d.get("success"): log.warning("Turnstile abgelehnt: %s", d.get("error-codes"))
+        return bool(d.get("success"))
+    except Exception as e:
+        log.warning("Turnstile-Pruefung nicht erreichbar: %s", e)
         return False
 
 class RateLimit(BaseHTTPMiddleware):

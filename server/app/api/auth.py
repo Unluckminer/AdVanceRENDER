@@ -10,22 +10,24 @@ from ..utils import ser
 
 router = APIRouter()
 D = "https://discord.com/api/v10"
+def fail(code): return RedirectResponse(f"{FRONTEND_URL}/?error={code}")
 COOKIE_OPTS = dict(httponly=True, secure=True, samesite="none", path="/")
 
 @router.get("/auth/login")
 async def login(request: Request, cf: str = ""):
     if TURNSTILE_SECRET_KEY and not await verify_turnstile(cf, client_ip(request)):
-        raise HTTPException(400, "turnstile_failed")
+        return fail("turnstile_failed")
     state = secrets.token_urlsafe(24)
     url = "https://discord.com/oauth2/authorize?" + urlencode({"client_id": CLIENT_ID, "redirect_uri": REDIRECT_URI, "response_type": "code", "scope": "identify guilds", "state": state, "prompt": "none"})
     r = RedirectResponse(url); r.set_cookie("adv_state", state, max_age=600, **COOKIE_OPTS); return r
 
 @router.get("/auth/callback")
-async def callback(request: Request, code: str = "", state: str = ""):
-    if not code or not state or state != request.cookies.get("adv_state"): raise HTTPException(400, "invalid_state")
+async def callback(request: Request, code: str = "", state: str = "", error: str = ""):
+    if error: return fail("login_cancelled")
+    if not code or not state or state != request.cookies.get("adv_state"): return fail("invalid_state")
     async with httpx.AsyncClient(timeout=10) as c:
         t = await c.post(f"{D}/oauth2/token", data={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET, "grant_type": "authorization_code", "code": code, "redirect_uri": REDIRECT_URI})
-        if t.status_code != 200: raise HTTPException(400, "oauth_failed")
+        if t.status_code != 200: return fail("oauth_failed")
         h = {"Authorization": "Bearer " + t.json()["access_token"]}
         me = (await c.get(f"{D}/users/@me", headers=h)).json()
         guilds = (await c.get(f"{D}/users/@me/guilds", headers=h)).json()
@@ -33,11 +35,11 @@ async def callback(request: Request, code: str = "", state: str = ""):
     async with db.pool.acquire() as con, con.transaction():
         await con.execute("""INSERT INTO users(discord_id,username,avatar) VALUES($1,$2,$3)
             ON CONFLICT (discord_id) DO UPDATE SET username=$2, avatar=$3""", uid, me.get("global_name") or me["username"], me.get("avatar"))
-        if await con.fetchval("SELECT banned FROM users WHERE discord_id=$1", uid): raise HTTPException(403, "account_banned")
         await con.execute("DELETE FROM user_guilds WHERE user_id=$1", uid)
         for g in guilds if isinstance(guilds, list) else []:
             perms = int(g.get("permissions", 0))
             await con.execute("INSERT INTO user_guilds(user_id,guild_id,can_manage) VALUES($1,$2,$3) ON CONFLICT DO NOTHING", uid, int(g["id"]), bool(g.get("owner")) or bool(perms & 0x8) or bool(perms & 0x20))
+    if await db.pool.fetchval("SELECT banned FROM users WHERE discord_id=$1", uid): return fail("account_banned")
     token = await create_session(uid)
     r = RedirectResponse(f"{FRONTEND_URL}/dashboard")
     r.set_cookie(COOKIE, token, max_age=SESSION_TTL_DAYS * 86400, **COOKIE_OPTS); r.delete_cookie("adv_state", path="/")

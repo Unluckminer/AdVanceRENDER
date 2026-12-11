@@ -203,7 +203,7 @@ footer::before{animation:none;background:var(--bd)}
 <div id="pg"></div><div id="cur"></div>
 <nav><div class="wrap">
 <a class="logo" href="#top"><i>AV</i>AdVance</a>
-<div class="links"><a href="#how">How it works</a><a href="#dist">Distribution</a><a href="#plans">Plans</a><a href="#cmds">Commands</a></div>
+<div class="links"><a href="#how">How it works</a><a href="#dist">Distribution</a><a href="#plans">Plans</a><a href="#cmds">Commands</a><a href="/dashboard">Dashboard</a></div>
 <div class="nr"><button class="tog" id="tg" aria-label="Toggle theme"></button><a class="btn sm" href="#login" data-login>Start with Discord</a></div>
 </div></nav>
 
@@ -331,8 +331,8 @@ for(var j=i+1;j<pts.length;j++){var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<
 function go(t){location.href='/auth/login'+(t?'?cf='+encodeURIComponent(t):'')}
 function openLogin(e){e.preventDefault();var lg=document.getElementById('lg');lg.classList.add('on');
  (cfg?Promise.resolve(cfg):fetch('/api/config').then(function(r){return r.json()})).then(function(c){cfg=c;
-  if(!c.turnstile_site_key){go('');return}
-  var run=function(){if(wid!==null)return;wid=turnstile.render('#ts',{sitekey:c.turnstile_site_key,theme:'auto',callback:go,'error-callback':function(){document.getElementById('lgm').textContent='Verification failed. Please reload.'}})};
+  if(!c.turnstile_site_key){document.getElementById('lgm').textContent='Login is not fully set up: the server is missing TURNSTILE_SITE_KEY. (Site owner: add it on Render.)';return}
+  var run=function(){if(wid!==null)return;wid=turnstile.render('#ts',{sitekey:c.turnstile_site_key,theme:'auto',callback:go,'error-callback':function(c){var m={'110200':'This domain is not allowed for the Turnstile widget. (Site owner: add dashboard.advancebot.workers.dev to the widget in Cloudflare.)','110100':'Invalid Turnstile site key. (Site owner: check TURNSTILE_SITE_KEY.)','110110':'Invalid Turnstile site key. (Site owner: check TURNSTILE_SITE_KEY.)'};document.getElementById('lgm').textContent=m[c]||('Security check failed (code '+c+'). Reload the page and try again.');return true}})};
   if(window.turnstile)run();else{var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.onload=run;document.head.appendChild(sc)}
  }).catch(function(){document.getElementById('lgm').textContent='Server not reachable. Try again in a minute.'})}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-login]');if(a)openLogin(e);if(e.target.id==='lg')e.target.classList.remove('on')});
@@ -341,5 +341,15 @@ fetch('/api/config').then(function(r){return r.json()}).then(function(c){if(c.in
 fetch('/api/plans').then(function(r){return r.json()}).then(function(pl){var k=['free','gold','diamond','max'];document.querySelectorAll('.plan').forEach(function(c,i){var b=c.querySelectorAll('.sts b')[1];if(b&&pl[k[i]])b.textContent=pl[k[i]].daily_ads==null?'Unlimited':pl[k[i]].daily_ads})}).catch(function(){});
 })();
 </script>
-</body>
+<div id="eb" style="display:none;position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:98;max-width:560px;width:calc(100% - 32px);background:var(--card);border:1px solid #dc2626;border-radius:14px;padding:14px 18px;box-shadow:0 10px 40px rgba(0,0,0,.3)"></div>
+<script>
+(function(){var q=new URLSearchParams(location.search),e=q.get('error'),M={
+turnstile_failed:'Security check failed. Cloudflare Turnstile could not verify you. Reload the page and try again. If it keeps happening, the site owner must check that the Turnstile widget allows this domain and that site key and secret key belong together.',
+invalid_state:'Your login session expired or cookies are blocked. Please start the login again and allow cookies for this site.',
+oauth_failed:'Discord rejected the login. Please try again. If it keeps happening, the site owner must check DISCORD_CLIENT_SECRET and the redirect URL in the Discord Developer Portal.',
+login_cancelled:'Login was cancelled. You can start it again anytime.',
+account_banned:'This account is blocked from AdVance.'};
+if(e){var b=document.getElementById('eb');b.textContent=M[e]||'Login failed. Please try again.';b.style.display='block';history.replaceState(null,'','/');setTimeout(function(){b.style.display='none'},15000)}
+if(q.get('login')){history.replaceState(null,'','/');setTimeout(function(){var a=document.querySelector('[data-login]');if(a)a.click()},300)}})();
+</script></body>
 </html>
