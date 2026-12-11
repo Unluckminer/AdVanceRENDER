@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AdVance – Discord Ad Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+:root{--bg:#fff;--bg2:#f1f2ff;--card:#fff;--tx:#14142b;--mut:#5b5d7a;--ac:#5865f2;--ac2:#8b5cf6;--bd:#dfe1ff;--glow:rgba(20,20,43,.12);--nav:rgba(255,255,255,.78);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06040c;--bg2:#0f0919;--card:#130c22;--tx:#f4efff;--mut:#a99ec7;--ac:#a855f7;--ac2:#7c3aed;--bd:#2b1e46;--glow:rgba(0,0,0,.45);--nav:rgba(6,4,12,.78)}}
+:root[data-theme="dark"]{--bg:#06040c;--bg2:#0f0919;--card:#130c22;--tx:#f4efff;--mut:#a99ec7;--ac:#a855f7;--ac2:#7c3aed;--bd:#2b1e46;--glow:rgba(0,0,0,.45);--nav:rgba(6,4,12,.78)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));z-index:99}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:.8rem;animation:pulse 3s infinite}
+.links{display:flex;gap:28px;font-size:.94rem;color:var(--mut)}
+.links a{position:relative;transition:color .2s}.links a:hover{color:var(--ac)}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--ac);transition:width .3s}.links a:hover::after{width:100%}
+.nr{display:flex;gap:12px;align-items:center}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:15px 30px;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 10px 34px var(--glow);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 16px 44px var(--glow)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+.btn.sm{padding:10px 20px;border-radius:12px;font-size:.9rem}
+.tog{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:1.1rem;transition:transform .5s}
+.tog:hover{transform:rotate(180deg)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 12s ease-in-out infinite}
+.b1{width:520px;height:520px;background:var(--ac);top:-120px;left:-140px}
+.b2{width:460px;height:460px;background:var(--ac2);bottom:-100px;right:-80px;animation-delay:-5s}
+.hg{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:.78rem;letter-spacing:.12em;color:var(--mut);margin-bottom:24px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 1.6s infinite}
+h1{font-size:clamp(3rem,8.2vw,6.6rem);line-height:.98;font-weight:900;letter-spacing:-.04em}
+.grad{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+.sub{font-size:1.25rem;color:var(--mut);margin:26px 0 38px;max-width:560px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:14px;margin-top:46px;flex-wrap:wrap}
+.chip{padding:14px 22px;border:1px solid var(--bd);border-radius:18px;background:var(--card);min-width:140px}
+.chip b{display:block;font-size:1.7rem;color:var(--ac);line-height:1.2}.chip span{font-size:.72rem;letter-spacing:.1em;color:var(--mut)}
+.ws{background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:26px;box-shadow:0 40px 90px var(--glow);animation:bob 6s ease-in-out infinite}
+.ws h4{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:18px}
+.ws h4 em{font-style:normal;font-size:.7rem;padding:3px 10px;border-radius:99px;background:var(--bg2);color:var(--ac)}
+.row{display:flex;justify-content:space-between;gap:14px;padding:16px;border:1px solid var(--bd);border-radius:16px;margin-bottom:12px;opacity:0;animation:pop .7s forwards}
+.row:nth-of-type(1){animation-delay:.5s}.row:nth-of-type(2){animation-delay:1.1s}.row:nth-of-type(3){animation-delay:1.7s}
+.row b{font-size:.95rem}.row p{font-size:.8rem;color:var(--mut)}
+.row em{font-style:normal;font-size:.68rem;font-weight:800;color:var(--ac);align-self:flex-start;letter-spacing:.1em}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));animation:fill 2.2s 2.2s forwards}
+.note{font-size:.78rem;color:var(--mut);text-align:center;margin-top:8px}
+section{padding:130px 0;position:relative;overflow:hidden}
+.alt{background:var(--bg2)}
+.hd{text-align:center;max-width:760px;margin:0 auto 70px}
+.eye{color:var(--ac);font-weight:800;font-size:.8rem;letter-spacing:.18em;margin-bottom:14px}
+.hd h2,.big{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:900;letter-spacing:-.03em;line-height:1.08}
+.hd p{color:var(--mut);margin-top:16px;font-size:1.08rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:34px;transition:transform .3s,box-shadow .3s,border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),var(--glow),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--ac);box-shadow:0 24px 60px var(--glow)}.card:hover::before{opacity:.7}
+.num{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:900;display:grid;place-items:center;margin-bottom:20px;font-size:1.1rem;transition:transform .4s}
+.card:hover .num{transform:rotate(-8deg) scale(1.12)}
+.card h3{margin-bottom:10px;font-size:1.25rem}.card p{color:var(--mut);font-size:.96rem}
+.dia-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:60px}
+svg.net{width:100%;height:auto;background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:10px}
+.nd{fill:url(#ng);filter:drop-shadow(0 8px 16px var(--glow));transform-box:fill-box;transform-origin:center;animation:breath 3.2s ease-in-out infinite}.nt{fill:#fff;font:700 14px system-ui;text-anchor:middle}
+.ln{stroke:var(--ac);stroke-width:2;stroke-dasharray:6 6;animation:dash 1.2s linear infinite;opacity:.6}
+.pls{animation:ring 2.4s infinite;transform-origin:90px 150px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:56px 28px 32px}
+.plan small.t{font-size:.7rem;letter-spacing:.14em;color:var(--ac);font-weight:800}
+.plan h3{font-size:1.6rem;margin:6px 0 2px}
+.price{font-size:3rem;font-weight:900;margin:14px 0 18px;line-height:1}.price small{font-size:.9rem;font-weight:500;color:var(--mut)}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.sts div{background:var(--bg2);border-radius:12px;padding:10px 12px}.sts span{display:block;font-size:.6rem;letter-spacing:.1em;color:var(--mut)}.sts b{font-size:.95rem}
+.plan ul{list-style:none;padding:0;margin:0 0 26px;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative;font-size:.88rem;color:var(--mut)}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--ac);font-weight:800}
+.plan li.no::before{content:"✕";color:var(--mut);opacity:.5}.plan li.no{opacity:.65}
+.plan .btn{text-align:center}
+.gold{border-color:#e6b422}.gold .price,.gold small.t{color:#d4a017}
+.dia{border-color:#38bdf8}.dia .price,.dia small.t{color:#0ea5e9}
+.max{border:2px solid transparent;color:#f4efff;background:linear-gradient(#0a0613,#0a0613) padding-box,conic-gradient(from var(--a),var(--ac),#000 25%,var(--ac2) 50%,#000 75%,var(--ac)) border-box;animation:rot 4s linear infinite,glowp 3s ease-in-out infinite}
+.max p,.max li,.max .price small,.max .sts span{color:#b9a9dd}.max .sts div{background:#18102b}.max .price,.max small.t{color:#fff}
+.pop{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:.7rem;font-weight:800;padding:5px 14px;border-radius:99px;white-space:nowrap;z-index:2}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.calc input{width:100%;accent-color:var(--ac);margin:22px 0 10px}
+.cr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);color:var(--mut)}.cr b{color:var(--tx)}
+.tot{font-size:2.8rem;font-weight:900;color:var(--ac);margin-top:12px}
+.spot{position:relative;border-radius:34px;padding:80px 50px;color:#fff;background:linear-gradient(135deg,#0a0613,#1b0f38);overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.spot::before{content:"";position:absolute;width:500px;height:500px;right:-120px;top:-150px;background:conic-gradient(from var(--a),var(--ac),transparent,var(--ac2),transparent,var(--ac));filter:blur(60px);opacity:.55;animation:rot 6s linear infinite}
+.spot>*{position:relative}.spot p{color:#c4b5e8;margin:16px 0 24px}
+.spot ul{list-style:none;padding:0;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}.spot li{padding:8px 16px;border:1px solid #3b2a63;border-radius:99px;font-size:.88rem}
+.mx{text-align:center}.mx b{display:block;font-size:clamp(5rem,12vw,9rem);font-weight:900;line-height:1;background:linear-gradient(135deg,#fff,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent;animation:bob 4s ease-in-out infinite}
+.mx span{letter-spacing:.2em;font-size:.8rem;color:#c4b5e8}
+.cmd{font-family:ui-monospace,Menlo,monospace}
+.cmd h3{color:var(--ac);font-size:1.05rem}
+.term{max-width:640px;margin:0 auto 60px;background:#0a0613;color:#e9ddff;border-radius:18px;padding:22px 26px;font:1rem ui-monospace,Menlo,monospace;min-height:70px;box-shadow:0 20px 60px var(--glow)}
+.term i{display:inline-block;width:9px;height:1.1em;background:var(--ac);vertical-align:-3px;animation:blink 1s infinite}
+footer{padding:70px 0 40px;border-top:1px solid var(--bd)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer h5{font-size:.75rem;letter-spacing:.14em;color:var(--ac);margin-bottom:14px}
+footer p,footer a{color:var(--mut);font-size:.92rem;display:block;margin-bottom:8px}footer a:hover{color:var(--ac)}
+.cp{text-align:center;margin-top:50px;color:var(--mut);font-size:.85rem}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+section::before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:var(--ac);filter:blur(120px);opacity:.1;top:8%;left:-140px;animation:float 14s ease-in-out infinite;pointer-events:none}
+.alt::before{left:auto;right:-140px;background:var(--ac2);animation-delay:-6s}
+#cur{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;z-index:5;opacity:0;transition:opacity .4s}
+.card .n{position:absolute;top:18px;right:26px;font-size:2.6rem;font-weight:900;color:var(--bd);transition:color .3s,transform .4s}
+.card:hover .n{color:var(--ac);transform:scale(1.15)}
+#steps::before{content:"";position:absolute;top:61px;left:10%;right:10%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ac),var(--ac2));transform:scaleX(0);transform-origin:left;transition:transform 1.8s .5s}
+#steps.in::before{transform:scaleX(1)}
+.ic{display:inline-block;animation:bob 3s ease-in-out infinite}
+.hd .eye::before,.hd .eye::after,.hook .eye::before,.hook .eye::after{content:"";display:inline-block;width:0;height:2px;background:var(--ac);vertical-align:middle;margin:0 12px;transition:width .9s .3s}
+.hd.in .eye::before,.hd.in .eye::after,.hook .eye.in::before,.hook .eye.in::after{width:30px}
+.hook{text-align:center;padding:110px 0 100px}
+.mq{margin-top:56px;display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:14px;padding-right:14px;flex:none;animation:marq 30s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{white-space:nowrap;padding:13px 26px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mut);transition:all .3s}
+.mq span:hover{color:#fff;background:var(--ac);transform:translateY(-4px)}
+.chat{max-width:660px;margin:0 auto 60px;background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:26px;box-shadow:0 30px 70px var(--glow)}
+.msg{display:flex;gap:12px;margin-bottom:18px;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.chat.in .msg{opacity:1;transform:none}
+.msg:nth-child(2){transition-delay:.9s}.msg:nth-child(3){transition-delay:1.8s}.msg:nth-child(4){transition-delay:2.7s}.msg:last-child{margin-bottom:0}
+.av{width:40px;height:40px;border-radius:50%;flex:none;background:var(--bd);display:grid;place-items:center;font-size:.7rem;font-weight:800}
+.av.bot{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.msg small{color:var(--mut);font-size:.72rem;margin-left:8px}.msg p{font-size:.92rem}
+.emb{border-left:4px solid var(--ac);background:var(--bg2);border-radius:10px;padding:12px 16px;margin-top:6px;font-size:.88rem}
+.chat .bar i{animation:none}.chat.in .bar i{animation:fill 2s 1.6s forwards}
+.final{padding:50px 0 120px}
+.box{text-align:center;padding:100px 30px;border-radius:38px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2),var(--ac));background-size:200% 200%;animation:gb 7s ease infinite;position:relative;overflow:hidden}
+.box::before,.box::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16);animation:float 9s ease-in-out infinite}
+.box::before{width:300px;height:300px;top:-110px;left:-70px}.box::after{width:220px;height:220px;bottom:-80px;right:-40px;animation-delay:-4s}
+.box>*{position:relative}.box p{opacity:.92;margin:16px auto 32px;max-width:540px;font-size:1.1rem}.box .btn{background:#fff;color:var(--ac2)}
+.legal{padding:90px 0}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.legal h3{color:var(--ac);margin-bottom:12px;font-size:1.3rem}.legal p{color:var(--mut);font-size:.94rem;margin-bottom:10px}
+footer{position:relative}footer::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--ac),var(--ac2),transparent);background-size:200% 100%;animation:flow 4s linear infinite}
+.nd:nth-of-type(3){animation-delay:-.8s}.nd:nth-of-type(4){animation-delay:-1.6s}.nd:nth-of-type(5){animation-delay:-2.4s}
+@keyframes breath{50%{transform:scale(1.09)}}
+@keyframes marq{to{transform:translateX(-100%)}}
+@keyframes gb{50%{background-position:100% 50%}}
+.blob,#cur,#cv,section::before,.spot::before{display:none}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--bd) 1.6px,transparent 1.6px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000,transparent 75%);mask-image:radial-gradient(ellipse at 30% 40%,#000,transparent 75%);animation:grid 24s linear infinite}
+@keyframes grid{to{background-position:30px 30px}}
+@keyframes gridb{to{background-position:24px 24px,0 0}}
+@keyframes ul{to{transform:scaleX(1)}}
+h1,h2,h3,.logo,.price,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1,.big,.hd h2{font-weight:800}
+.grad{background:none;-webkit-text-fill-color:currentColor;color:var(--ac);animation:none;position:relative;white-space:nowrap}
+.grad::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.16em;background:var(--ac2);opacity:.35;border-radius:4px;transform:scaleX(0);transform-origin:left;animation:ul 1.1s .7s cubic-bezier(.6,0,.2,1) forwards}
+.btn{background:var(--ac);border-radius:12px;box-shadow:0 4px 0 var(--ac2)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ac2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ac2)}
+.btn::after{display:none}
+.btn.ghost{box-shadow:0 4px 0 var(--bd)}
+.card{border-radius:16px}
+.card:hover{box-shadow:6px 6px 0 var(--ac)}
+.num{background:var(--ac);border-radius:12px}
+.logo i{animation:none;background:var(--ac);border-radius:9px}
+.ws{border-radius:18px;animation:none;transform:rotate(1.5deg);transition:transform .4s;box-shadow:8px 8px 0 var(--ac)}
+.ws:hover{transform:rotate(0)}
+.chat{border-radius:16px}
+.nd{fill:var(--ac);filter:none;animation:none}
+.box{border-radius:24px;animation:gridb 14s linear infinite;background:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 1.6px) 0 0/24px 24px,var(--ac)}
+.box::before,.box::after{display:none}
+.spot{border-radius:24px;background:#0a0613}
+.mx b{background:none;-webkit-text-fill-color:#fff;color:#fff;animation:none}
+footer::before{animation:none;background:var(--bd)}
+.pop{background:var(--ac);border-radius:6px}
+.max{animation:rot 4s linear infinite}
+.tog svg{width:20px;height:20px}
+.plan li::before{content:"";width:6px;height:11px;border:solid var(--ac);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);top:7px;left:5px}
+.plan li.no::before{content:"";width:10px;height:0;border-width:0 0 2px 0;border-color:var(--mut);transform:none;top:15px;left:2px;opacity:.6}
+@keyframes float{50%{transform:translate(50px,-60px) scale(1.12)}}
+@keyframes flow{to{background-position:200% center}}
+@keyframes shine{60%,100%{left:140%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--glow)}70%,100%{box-shadow:0 0 0 12px transparent}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes pop{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes fill{to{width:78%}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes dash{to{stroke-dashoffset:-12}}
+@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+@keyframes rot{to{--a:360deg}}
+@keyframes glowp{50%{box-shadow:0 0 50px var(--glow)}}
+@media (max-width:1000px){.hg,.dia-wrap,.cols,.spot,.fg,.lg{grid-template-columns:1fr}.g4,.plans{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.links{display:none}#steps::before{display:none}}
+@media (max-width:620px){.g4,.plans,.g3{grid-template-columns:1fr}.spot{padding:50px 26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.row,.msg{opacity:1;transform:none}.bar i{width:78%}}
+</style>
+</head>
+<body>
+<div id="pg"></div><div id="cur"></div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i>AV</i>AdVance</a>
+<div class="links"><a href="#how">How it works</a><a href="#dist">Distribution</a><a href="#plans">Plans</a><a href="#cmds">Commands</a></div>
+<div class="nr"><button class="tog" id="tg" aria-label="Toggle theme"></button><a class="btn sm" href="#login" data-login>Start with Discord</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+<canvas id="cv"></canvas><div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap hg">
+<div>
+<span class="tag">DISCORD AD NETWORK</span>
+<h1>Scale your reach. <span class="grad">Zero cost.</span></h1>
+<p class="sub">AdVance connects Discord servers into one ad network. Choose a channel, set how many people you want to reach, and we handle the rest.</p>
+<div class="cta"><a class="btn" href="#login" data-login>Sign in with Discord</a><a class="btn ghost" href="#how">How it works</a></div>
+<div class="chips"><div class="chip"><b>51+</b><span>MINIMUM SIZE</span></div><div class="chip"><b data-n="2" data-x="×">0</b><span>FREE REACH LIMIT</span></div><div class="chip"><b>Server-side</b><span>VALIDATION</span></div></div>
+</div>
+<div class="ws">
+<h4>AdVance Workspace <em>PREVIEW</em></h4>
+<div class="row"><div><b>Connect server</b><p>Permissions and minimum size are checked instantly.</p></div><em>SETUP</em></div>
+<div class="row"><div><b>Configure Ad</b><p>Control reach, headlines and premium creative options.</p></div><em>READY</em></div>
+<div class="row"><div><b>Track distribution</b><p>Placements, delivered reach and clicks.</p><div class="bar"><i></i></div></div><em>TRACKING</em></div>
+<p class="note">No fake metrics — live data only · API ↔ Discord ↔ Website</p>
+</div>
+</div>
+</header>
+<section class="hook"><div class="wrap"><div class="eye rv">WHY IT WORKS</div><h2 class="big rv">Your ad lands in <span class="grad">real servers</span>, not random ones.</h2><div class="mq rv"><div></div><div aria-hidden="true"></div></div></div></section>
+
+<section id="how"><div class="wrap">
+<div class="hd rv"><div class="eye">HOW IT WORKS</div><h2>A clear workflow instead of hidden magic.</h2><p>The bot handles Discord. The website keeps your settings, ads, and plans crystal clear. Critical permissions are enforced directly by the backend.</p></div>
+<div class="g4 lnk" id="steps"></div>
+</div></section>
+
+<section id="dist" class="alt"><div class="wrap">
+<div class="hd rv"><div class="eye">DISTRIBUTION</div><h2>Reach is distributed intelligently — not blindly at random.</h2><p>AdVance checks current network capacity and selects suitable partners. Delivery may slightly exceed the target when it optimizes network capacity efficiently.</p></div>
+<div class="g3" id="dsteps"></div>
+<div class="dia-wrap">
+<div class="rv"><div class="eye">EXAMPLE STRUCTURE</div><h2 class="big" style="font-size:2.4rem">Your ad, spread across partner servers.</h2><p style="color:var(--mut);margin-top:14px">Logic illustration only — no live data. The actual servers, reach, and placements come only from your connected Discord servers.</p></div>
+<svg class="net rv" viewBox="0 0 560 300"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac2)"/></linearGradient></defs>
+<g class="ln"><path d="M120 150L440 50" fill="none"/><path d="M120 150L440 150" fill="none"/><path d="M120 150L440 250" fill="none"/></g>
+<circle class="pls" cx="90" cy="150" r="34" fill="none" stroke="var(--ac)" stroke-width="2"/>
+<g class="pt"><circle r="6" style="fill:var(--ac2)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M120 150L440 50"/></circle><circle r="6" style="fill:var(--ac)"><animateMotion dur="2s" begin=".4s" repeatCount="indefinite" path="M120 150L440 150"/></circle><circle r="6" style="fill:var(--ac2)"><animateMotion dur="2.8s" begin=".8s" repeatCount="indefinite" path="M120 150L440 250"/></circle></g>
+<circle class="nd" cx="90" cy="150" r="30"/><text class="nt" x="90" y="155">S1</text><text class="nt" x="90" y="205" style="font-size:11px;fill:var(--mut)">Source</text>
+<circle class="nd" cx="470" cy="50" r="28"/><text class="nt" x="470" y="55">S2</text><text class="nt" x="470" y="98" style="font-size:11px;fill:var(--mut)">Partner</text>
+<circle class="nd" cx="470" cy="150" r="28"/><text class="nt" x="470" y="155">S3</text><text class="nt" x="470" y="198" style="font-size:11px;fill:var(--mut)">Partner</text>
+<circle class="nd" cx="470" cy="250" r="28"/><text class="nt" x="470" y="255">S4</text><text class="nt" x="470" y="292" style="font-size:11px;fill:var(--mut)">Partner</text>
+</svg>
+</div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+<div class="hd rv"><div class="eye">PLANS</div><h2>More control as your network grows.</h2><p>Prices and features come directly from the AdVance configuration. Premium features are enforced server-side, not by the browser.</p></div>
+<div class="plans" id="pl"></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<div class="hd rv"><div class="eye">BUILT WITH THE COMMUNITY</div><h2>Help support the project.</h2><p>Paid plans help cover hosting and ongoing development. You can also support AdVance by inviting the bot to a server and sharing the network with other communities.</p><div class="cta" style="justify-content:center;margin-top:28px"><a class="btn" href="#plans">Explore plans</a><a class="btn ghost" href="#" data-invite>Invite AdVance</a></div></div>
+<div class="cols">
+<div class="card rv"><div class="eye">PRIVATE ADS</div><h3 style="font-size:1.8rem">Your own space for private ads.</h3><p style="margin:12px 0 22px">Private Ads are managed only in the website dashboard and are never published to the network. Included in Gold, Diamond and MAX.</p><a class="btn" href="#login" data-login>Start with Discord</a></div>
+<div class="card calc rv"><div class="eye">PRIVATE ADS</div><div class="cr"><span>Plans</span><b>Gold · Diamond · MAX</b></div><div class="cr"><span>Network publishing</span><b>Never</b></div><div class="cr" style="border:0"><span>Editor</span><b>Same as public ads</b></div></div></div></div></section>
+
+<section><div class="wrap">
+<div class="spot rv">
+<div><div class="eye" style="color:#c4b5e8">ADVANCE MAX</div><h2 class="big">Less manual work. More consistent reach.</h2><p>MAX combines a 3.5× reach multiplier, a one-hour push cooldown, five images per ad, and AutoPublish with your own schedule.</p><ul><li>Automatic republishing</li><li>Creative Studio</li><li>Five images per ad</li></ul><a class="btn" href="#plans">Explore MAX · €7.99/month</a></div>
+<div class="mx"><b data-n="3.5" data-d="1">0</b><span>REACH MULTIPLIER</span><br><span>AutoPublish</span></div>
+</div></div></section>
+
+<section id="cmds" class="alt"><div class="wrap">
+<div class="hd rv"><div class="eye">DISCORD COMMANDS</div><h2>The interface stays focused. The commands stay clear.</h2></div>
+<div class="term" id="term"><span id="tt"></span><i></i></div>
+<div class="chat rv"><div class="msg"><div class="av">YOU</div><div><b>You</b><small>Today 18:42</small><p>/adcreate</p></div></div><div class="msg"><div class="av bot">AV</div><div><b>AdVance</b><small>BOT</small><div class="emb"><b>Ad saved</b><p>Press “Publish now” to start the distribution.</p><div class="bar"><i></i></div></div></div></div><div class="msg"><div class="av">YOU</div><div><b>You</b><small>Today 21:45</small><p>/autopublish</p></div></div><div class="msg"><div class="av bot">AV</div><div><b>AdVance</b><small>BOT</small><p>AutoPublish started. It respects your plan’s cooldown.</p></div></div></div>
+<div class="g4" id="cm"></div>
+</div></section>
+
+<section class="final"><div class="wrap"><div class="box rv"><h2 class="big">Ready to grow your server?</h2><p>Add the bot, pick a channel, done. It stays free until you want more.</p><a class="btn" href="#login" data-login>Sign in with Discord</a></div></div></section>
+<section class="legal" id="legal"><div class="wrap lg"><div class="rv"><h3>Impressum</h3><p>Angaben gemäß § 5 DDG</p><p>Max Mustermann<br>Musterstraße 1<br>12345 Musterstadt</p><p>E-Mail: kontakt@example.com</p></div><div class="rv"><h3>Privacy &amp; Terms</h3><p><b>Privacy:</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder text.</p><p><b>Terms of Service:</b> Sed do eiusmod tempor incididunt ut labore. Placeholder text.</p><p><b>Disclaimer:</b> AdVance is not affiliated with Discord Inc.</p></div></div></section>
+<footer><div class="wrap"><div class="fg">
+<div><a class="logo" href="#top" style="margin-bottom:14px"><i>AV</i>AdVance</a><p>Discord advertising infrastructure with clear rules, controlled distribution, and one shared data source.</p></div>
+<div><h5>PRODUCT</h5><a href="#how">How it works</a><a href="#dist">Distribution</a><a href="#plans">Plans</a></div>
+<div><h5>WORKSPACE</h5><a href="/dashboard">Dashboard</a><a href="/dashboard#/account">Server</a><a href="/dashboard#/ads">Configure Ad</a></div>
+<div><h5>LEGAL</h5><a href="#" data-invite>Add bot</a><a href="#legal">Terms of Service</a><a href="#legal">Impressum</a><a href="#legal">Privacy</a></div>
+</div><div class="cp">© 2026 AdVance · Secured by Cloudflare</div></div></footer>
+
+<script>
+var r=document.documentElement,tg=document.getElementById('tg'),$=function(i){return document.getElementById(i)};
+function dk(){var t=r.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function ic(){var a='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';tg.innerHTML=dk()?a+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>':a+'<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>'}
+tg.onclick=function(){r.setAttribute('data-theme',dk()?'light':'dark');ic()};ic();
+function sv(p){return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var IC={server:sv('<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>'),pen:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),net:sv('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>'),chart:sv('<path d="M5 20V11M12 20V4M19 20v-6"/>'),check:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),bars:sv('<path d="M4 6h16M4 12h10M4 18h6"/>'),puz:sv('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/>')};
+var S=[['Configure server','Set your ad channel and optional AdVance admin role. The channel must be visible to @everyone.'],['Create ad','Set your reach, headline, text, and images in Discord or the workspace. Premium features are protected server-side.'],['Distribute reach','Only eligible partner servers are used. Missing permissions or hidden ad channels are excluded automatically.'],['Track delivery','Campaigns, placements, reach, and clicks come straight from the shared AdVance database.']];
+$('steps').innerHTML=S.map(function(s,i){return '<div class="card rv" data-t style="transition-delay:'+i*.12+'s"><span class="n">0'+(i+1)+'</span><div class="num">'+IC[['server','pen','net','chart'][i]]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join('');
+var D=[['Eligibility','Minimum size, active ad channel, visible channel, and required bot permissions.'],['Capacity','Available partners must provide enough audience for your requested reach.'],['Allocation','Multiple placements can be combined instead of unnecessarily excluding a suitable server.']];
+$('dsteps').innerHTML=D.map(function(s,i){return '<div class="card rv" data-t style="transition-delay:'+i*.12+'s"><span class="n">0'+(i+1)+'</span><div class="num">'+IC[['check','bars','puz'][i]]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join('');
+var P=[['','FAIR TRADES','Free','Start fair','0',['2×','…','every 3 hours','1'],['Fair Trades network','Standard ad layout','Report button on every ad','!No text size','!No Private Ads','!No automated push'],'Start Free'],
+['gold','GROWING COMMUNITIES','Gold','For growing servers','2.99',['2.5×','…','every 2 hours','2'],['Text size: small, normal, large','Private Ads','2 images per ad','!No Creative Studio','!No automated push'],'Start with Discord'],
+['dia','CREATIVE CONTROL','Diamond','More creative control','5.99',['3×','…','every 90 minutes','5'],['All Gold features','Creative Studio with live preview','Text style and headline position','Up to 5 gallery images','!No automated push'],'Start with Discord'],
+['max','PREMIUM AUTOMATION','MAX','Full automation','7.99',['3.5×','…','every hour','5'],['All Diamond features','AutoPublish on your own schedule','Fastest push cooldown','5 images per ad'],'Start with Discord']];
+var L=['REACH','ADS / DAY','COOLDOWN','IMAGES PER AD'];
+$('pl').innerHTML=P.map(function(p,i){return '<div class="card plan '+p[0]+' rv" data-t style="transition-delay:'+i*.1+'s">'+(p[0]=='max'?'<span class="pop">FULL AUTOMATION</span>':p[0]=='dia'?'<span class="pop">FOR CREATORS</span>':'')+'<small class="t">'+p[1]+'</small><h3>'+p[2]+'</h3><p>'+p[3]+'</p><div class="price">€'+p[4]+'<small> / month</small></div><div class="sts">'+p[5].map(function(v,j){return '<div><span>'+L[j]+'</span><b>'+v+'</b></div>'}).join('')+'</div><ul>'+p[6].map(function(f){var n=f[0]=='!';return '<li'+(n?' class="no"':'')+'>'+(n?f.slice(1):f)+'</li>'}).join('')+'</ul><a class="btn" href="#login" data-login>'+p[7]+'</a></div>'}).join('');
+var C=[['/ad-adchannel','Set the ad channel and verify bot permissions.'],['/ad-adminrole','Choose the AdVance admin role of your server.'],['/adcreate','Create an ad directly in Discord.'],['/ad-register','Link your Discord account with AdVance.'],['/autopublish','MAX only · Start, pause or stop automatic publishing.']];
+$('cm').innerHTML=C.map(function(c,i){return '<div class="card cmd rv" data-t style="transition-delay:'+(i%4)*.1+'s"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join('');
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv,.lnk').forEach(function(e){io.observe(e)});
+var co=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;co.unobserve(x.target);var el=x.target,t=+el.dataset.n,d=+(el.dataset.d||0),s=performance.now();(function f(n){var p=Math.min((n-s)/1800,1);el.textContent=(t*(1-Math.pow(1-p,3))).toFixed(d)+(el.dataset.x||(d?'×':''));if(p<1)requestAnimationFrame(f)})(s)})});
+document.querySelectorAll('[data-n]').forEach(function(e){co.observe(e)});
+document.querySelectorAll('[data-t]').forEach(function(c){c.addEventListener('mousemove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');if(!c.classList.contains('in'))return;c.style.transition='transform .1s';c.style.transform='translateY(-5px)'});c.addEventListener('mouseleave',function(){c.style.transition='transform .5s';c.style.transform=''})});
+
+var tw=['/adcreate','/ad-adchannel','/autopublish','/ad-register'],ti=0,ci=0,del=false,tt=$('tt');
+(function ty(){var w=tw[ti];tt.textContent='> '+w.slice(0,ci);if(!del&&ci<w.length){ci++;setTimeout(ty,90)}else if(!del){del=true;setTimeout(ty,1400)}else if(ci>0){ci--;setTimeout(ty,40)}else{del=false;ti=(ti+1)%tw.length;setTimeout(ty,300)}})();
+var F=['Verified distribution','Server-side checks','Private Ads','Poster editor','Auto-publish','Fair Trades','Live tracking','Secured by Cloudflare'];
+document.querySelectorAll('.mq div').forEach(function(d){d.innerHTML=F.map(function(f){return '<span>'+f+'</span>'}).join('')});
+var cu=$('cur'),mx=0,my=0,gx=0,gy=0;
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cu.style.opacity=.22});
+(function f(){gx+=(mx-gx)*.12;gy+=(my-gy)*.12;cu.style.transform='translate('+gx+'px,'+gy+'px)';requestAnimationFrame(f)})();
+
+window.addEventListener('scroll',function(){$('pg').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+var cv=$('cv'),cx=cv.getContext('2d'),pts=[],W,H;
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<55;i++)pts.push({x:Math.random()*2000,y:Math.random()*1000,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
+(function dr(){cx.clearRect(0,0,W,H);var c=getComputedStyle(r).getPropertyValue('--ac').trim()||'#5865f2';cx.fillStyle=c;cx.strokeStyle=c;
+pts.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.globalAlpha=.55;cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){cx.globalAlpha=(1-d/130)*.3;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});requestAnimationFrame(dr)})();
+</script>
+<style>#lg{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}#lg.on{display:flex}#lg>div{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:28px;max-width:360px;width:100%;text-align:center}#lg p{color:var(--mut);margin:8px 0 18px}</style>
+<div id="lg"><div><h3>Verify &amp; continue</h3><p>Quick security check by Cloudflare, then Discord login.</p><div id="ts" style="display:flex;justify-content:center;min-height:65px"></div><p id="lgm" style="font-size:.85rem;margin:12px 0 0"></p></div></div>
+<script>
+(function(){var cfg=null,wid=null;
+function go(t){location.href='/auth/login'+(t?'?cf='+encodeURIComponent(t):'')}
+function openLogin(e){e.preventDefault();var lg=document.getElementById('lg');lg.classList.add('on');
+ (cfg?Promise.resolve(cfg):fetch('/api/config').then(function(r){return r.json()})).then(function(c){cfg=c;
+  if(!c.turnstile_site_key){go('');return}
+  var run=function(){if(wid!==null)return;wid=turnstile.render('#ts',{sitekey:c.turnstile_site_key,theme:'auto',callback:go,'error-callback':function(){document.getElementById('lgm').textContent='Verification failed. Please reload.'}})};
+  if(window.turnstile)run();else{var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.onload=run;document.head.appendChild(sc)}
+ }).catch(function(){document.getElementById('lgm').textContent='Server not reachable. Try again in a minute.'})}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-login]');if(a)openLogin(e);if(e.target.id==='lg')e.target.classList.remove('on')});
+fetch('/api/me',{credentials:'include'}).then(function(r){return r.ok?r.json():null}).then(function(m){if(!m)return;document.querySelectorAll('[data-login]').forEach(function(a){a.textContent='Open dashboard';a.href='/dashboard';a.removeAttribute('data-login')})}).catch(function(){});
+fetch('/api/config').then(function(r){return r.json()}).then(function(c){if(c.invite_url)document.querySelectorAll('[data-invite]').forEach(function(a){a.href=c.invite_url;a.target='_blank';a.rel='noopener'})}).catch(function(){});
+fetch('/api/plans').then(function(r){return r.json()}).then(function(pl){var k=['free','gold','diamond','max'];document.querySelectorAll('.plan').forEach(function(c,i){var b=c.querySelectorAll('.sts b')[1];if(b&&pl[k[i]])b.textContent=pl[k[i]].daily_ads==null?'Unlimited':pl[k[i]].daily_ads})}).catch(function(){});
+})();
+</script>
+</body>
+</html>
