@@ -35,7 +35,7 @@ Lege die Variablen aus `.env.example` in den Render-Environment-Einstellungen an
 - Stripe: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_GOLD_PRICE_ID`, `STRIPE_DIAMOND_PRICE_ID`, `STRIPE_MAX_PRICE_ID`
 - Admin: `ADMIN_DISCORD_IDS` (kommagetrennte Discord-IDs)
 
-`MIN_MEMBERS` steht standardmäßig auf `51`. `ADS_PER_SERVER_PER_DAY=3` begrenzt die Zahl öffentlicher Fremdanzeigen pro Partner-Server und Tag; die beworbenen Nutzerpläne selbst haben laut Tarifmodell keine Tagesgrenze für eigene Anzeigen. `REACH_HARD_CAP_FACTOR` ist optional und standardmäßig nicht gesetzt.
+`MIN_MEMBERS` steht standardmäßig auf `1`. `ADS_PER_SERVER_PER_DAY=3` begrenzt die Zahl öffentlicher Fremdanzeigen pro Partner-Server und Tag; die beworbenen Nutzerpläne selbst haben laut Tarifmodell keine Tagesgrenze für eigene Anzeigen. `REACH_HARD_CAP_FACTOR` ist optional und standardmäßig nicht gesetzt.
 
 ## 3. Discord Developer Portal
 

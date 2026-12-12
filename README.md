@@ -16,7 +16,7 @@ See [DEPLOY.md](DEPLOY.md) for Supabase, Render, Discord OAuth, Cloudflare and S
 
 ## Current product rules
 
-- Partner/source servers need at least 51 members by default, a configured ad channel, a configured creator role and the required bot permissions.
+- Partner/source servers need at least 1 members by default, a configured ad channel, a configured creator role and the required bot permissions.
 - All plans have unlimited ad creations per day; plan cooldowns govern public network pushes.
 - Private Ads remain in the dashboard and are never distributed to the public network.
 - Creative Studio features are available on Diamond and MAX; AutoPublish is MAX-only.

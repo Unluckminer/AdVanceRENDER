@@ -28,7 +28,7 @@ SUPABASE_BUCKET = _e("SUPABASE_BUCKET", "ad-media")
 SESSION_TTL_DAYS = int(_e("SESSION_TTL_DAYS", "30"))
 
 # Feste Regeln
-MIN_MEMBERS = int(_e("MIN_MEMBERS", "51"))
+MIN_MEMBERS = int(_e("MIN_MEMBERS", "1"))
 MAX_HEADLINE, MAX_DESCRIPTION = 80, 500
 PER_GUILD_PER_DAY = int(_e("ADS_PER_SERVER_PER_DAY", "3"))   # max. Fremdanzeigen pro Zielserver/Tag
 _cap = _e("REACH_HARD_CAP_FACTOR")                           # optional, z.B. 2 -> nie mehr als 2x Mitglieder
