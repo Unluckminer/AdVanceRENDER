@@ -28,20 +28,20 @@ SUPABASE_BUCKET = _e("SUPABASE_BUCKET", "ad-media")
 SESSION_TTL_DAYS = int(_e("SESSION_TTL_DAYS", "30"))
 
 # Feste Regeln
-MIN_MEMBERS = 1
+MIN_MEMBERS = int(_e("MIN_MEMBERS", "51"))
 MAX_HEADLINE, MAX_DESCRIPTION = 80, 500
 PER_GUILD_PER_DAY = int(_e("ADS_PER_SERVER_PER_DAY", "3"))   # max. Fremdanzeigen pro Zielserver/Tag
 _cap = _e("REACH_HARD_CAP_FACTOR")                           # optional, z.B. 2 -> nie mehr als 2x Mitglieder
 REACH_HARD_CAP_FACTOR = float(_cap) if _cap else None
 
 # Zentrale Plan-Definition (einzige Quelle der Wahrheit).
-# daily_ads = None -> noch nicht festgelegt (unbegrenzt). Per Env DAILY_ADS_FREE/GOLD/DIAMOND/MAX setzbar.
+# daily_ads = None -> unbegrenzt, wie in den öffentlichen Plänen angegeben.
 _B = ["private_ads"]
 PLANS = {
-    "free":    dict(name="FREE / FAIR TRADES", price_cents=0,   reach_mult=2.0, cooldown_min=180, max_images=1, daily_ads=_opt_int("DAILY_ADS_FREE"),    features=[]),
-    "gold":    dict(name="GOLD",    price_cents=299, reach_mult=2.5, cooldown_min=120, max_images=2, daily_ads=_opt_int("DAILY_ADS_GOLD"),    features=_B + ["text_size"]),
-    "diamond": dict(name="DIAMOND", price_cents=599, reach_mult=3.0, cooldown_min=90,  max_images=5, daily_ads=_opt_int("DAILY_ADS_DIAMOND"), features=_B + ["text_size", "creative_studio"]),
-    "max":     dict(name="MAX",     price_cents=799, reach_mult=3.5, cooldown_min=60,  max_images=5, daily_ads=_opt_int("DAILY_ADS_MAX"),     features=_B + ["text_size", "creative_studio", "autopublish"]),
+    "free":    dict(name="FREE / FAIR TRADES", price_cents=0,   reach_mult=2.0, cooldown_min=180, max_images=1, daily_ads=None,    features=[]),
+    "gold":    dict(name="GOLD",    price_cents=299, reach_mult=2.5, cooldown_min=120, max_images=2, daily_ads=None,    features=_B + ["text_size"]),
+    "diamond": dict(name="DIAMOND", price_cents=599, reach_mult=3.0, cooldown_min=90,  max_images=5, daily_ads=None, features=_B + ["text_size", "creative_studio"]),
+    "max":     dict(name="MAX",     price_cents=799, reach_mult=3.5, cooldown_min=60,  max_images=5, daily_ads=None,     features=_B + ["text_size", "creative_studio", "autopublish"]),
 }
 STRIPE_PRICES = {
     "gold": _e("STRIPE_GOLD_PRICE_ID") or _e("STRIPE_PRICE_GOLD"),

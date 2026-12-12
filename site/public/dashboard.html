@@ -59,6 +59,41 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;
 .prev .pi{display:grid;gap:6px;margin:10px 0}.prev .pi.n2{grid-template-columns:1fr 1fr}.prev .pi img{width:100%;border-radius:10px;cursor:zoom-in;max-height:340px;object-fit:cover}
 .prev .pb{display:inline-block;background:#4e5058;color:#fff;border-radius:6px;padding:6px 14px;font-size:.88rem;font-weight:600;margin:4px 6px 0 0}
 .prev .pf{font-size:.7rem;color:#949ba4;margin-top:10px}
+
+/* Workspace refinement: preserve the light AdVance visual system, add clearer hierarchy and roomier controls. */
+body{background:radial-gradient(1000px 600px at 90% -12%,rgba(139,92,246,.10),transparent 58%),var(--bg)}
+.app{grid-template-columns:252px minmax(0,1fr);max-width:1680px;margin:0 auto}
+.side{background:rgba(245,246,255,.88);backdrop-filter:blur(16px);border-right:1px solid var(--bd);padding:24px 16px;gap:8px;z-index:10}
+@media(prefers-color-scheme:dark){.side{background:rgba(15,9,25,.92)}}
+.logo{font-size:1.28rem;margin:0 10px 24px}.logo b{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;font-size:.88rem;box-shadow:0 8px 20px rgba(88,101,242,.23)}
+.nav-cap{padding:10px 12px 4px;color:var(--mut);font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.side a.n{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid transparent;border-radius:11px;font-size:.91rem;transition:background .18s,border .18s,transform .18s}
+.side a.n:before{content:attr(data-icon);width:20px;text-align:center;font-size:1rem;opacity:.72}
+.side a.n:hover{transform:translateX(2px);border-color:var(--bd)}.side a.n.on{background:var(--card);border-color:var(--bd);box-shadow:0 5px 16px rgba(20,20,43,.045);color:var(--ac);font-weight:700}
+.side .sp{min-height:22px}.side-foot{border-top:1px solid var(--bd);padding:14px 8px 0;margin-top:8px}.profile{display:flex;align-items:center;gap:10px;min-width:0}.profile .avatar{width:34px;height:34px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-weight:800}.profile .pmeta{min-width:0;flex:1;font-size:.82rem;line-height:1.35}.profile .pmeta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:1320px;padding:34px clamp(18px,4vw,54px) 60px}
+h1{font-size:2.1rem;line-height:1.12;margin-bottom:8px}h2{font-size:1.3rem;margin:24px 0 12px}
+.page-intro{color:var(--mut);margin:0 0 24px;max-width:720px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}.page-head h1{margin:0}.eyebrow{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--ac);margin-bottom:7px}
+.hero-panel{background:linear-gradient(120deg,rgba(88,101,242,.10),rgba(139,92,246,.08)),var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 26px;margin-bottom:18px;position:relative;overflow:hidden}.hero-panel:after{content:"";position:absolute;width:250px;height:250px;right:-95px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.20),transparent 68%);pointer-events:none}.hero-panel h2{font-size:1.65rem;margin:0 0 7px}.hero-panel p{color:var(--mut);max-width:700px}.hero-panel .row{margin-top:16px}
+.grid{gap:12px}.stat{position:relative;min-height:112px;padding:17px 18px;overflow:hidden}.stat:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-25px;bottom:-34px;background:rgba(88,101,242,.08)}.stat small{letter-spacing:.08em;font-weight:800;font-size:.68rem}.stat b{display:block;font-size:1.85rem;margin-top:8px;line-height:1.1}.stat .trend{font-size:.75rem;color:var(--mut);margin-top:7px}
+.card{box-shadow:0 6px 24px rgba(25,25,55,.035);transition:transform .18s,border-color .18s,box-shadow .18s}.card:hover{border-color:color-mix(in srgb,var(--ac) 30%,var(--bd));box-shadow:0 10px 28px rgba(25,25,55,.06)}
+.btn{transition:transform .16s,filter .16s,box-shadow .16s;box-shadow:0 5px 14px rgba(88,101,242,.12)}.btn:hover{transform:translateY(-1px);filter:brightness(1.035)}.btn.g{box-shadow:none}.btn.d{box-shadow:none}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.quick{border:1px solid var(--bd);background:var(--card);padding:15px 16px;border-radius:14px;text-decoration:none;color:var(--tx);display:block}.quick b{display:block;margin-bottom:3px}.quick span{color:var(--mut);font-size:.83rem}.quick:hover{border-color:var(--ac);transform:translateY(-2px)}
+.plan{position:relative;min-width:0;padding:22px}.plan .plan-kicker{display:block;color:var(--mut);font-size:.68rem;font-weight:800;letter-spacing:.12em;margin-bottom:7px}.plan h3{font-size:1.45rem}.plan .pr{margin:8px 0 4px}.plan ul{min-height:184px}.plan ul li{position:relative;padding-left:20px}.plan ul li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}.plan .plan-note{color:var(--mut);font-size:.78rem;margin:8px 0 15px}.plan.gold{border-top:3px solid #d6a53c}.plan.diamond{border-top:3px solid #8b5cf6}.plan.max{border-top:3px solid #a78bfa;transform:none}.plan.max:hover{transform:translateY(-3px)}.plan .ribbon{display:inline-block;font-size:.66rem;letter-spacing:.1em;font-weight:800;padding:5px 8px;border-radius:99px;background:rgba(139,92,246,.13);color:var(--ac);margin-bottom:10px}
+.server-list{display:grid;gap:14px}.server-card{padding:20px}.server-card .server-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.server-card .server-title{font-size:1.05rem}.server-card .server-meta{font-size:.82rem;color:var(--mut);margin-top:3px}.server-config{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:14px}.server-config label{margin:0 0 5px}.server-problems{color:var(--warn);font-size:.82rem;margin-top:10px}.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px}.status-dot.ok{background:var(--ok)}
+.dropzone{border:1.5px dashed color-mix(in srgb,var(--ac) 45%,var(--bd));border-radius:13px;padding:17px;text-align:center;background:rgba(88,101,242,.045);transition:.18s}.dropzone.drag{background:rgba(88,101,242,.12);border-color:var(--ac);transform:scale(1.01)}.dropzone b{display:block}.dropzone span{font-size:.8rem;color:var(--mut)}.upload-status{font-size:.8rem;color:var(--mut);min-height:20px;margin-top:8px}.imgs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.imgs>div{border:1px solid var(--bd);border-radius:12px;padding:5px;background:var(--card);overflow:hidden}.imgs img{aspect-ratio:4/3}.imgs .bt{bottom:8px;left:8px;right:8px}.imgs .bt button{padding:3px 8px}
+.ed{background:var(--bg);grid-template-columns:minmax(340px,460px) minmax(0,1fr)}.ed .ctl{padding:23px 24px 48px;background:var(--bg2)}.ed .stage{background:radial-gradient(circle at 50% 0,rgba(139,92,246,.11),transparent 60%),var(--bg);justify-content:flex-start}.ed .stage #pv{width:100%;display:flex;justify-content:center}.ed .prev{border:1px solid rgba(255,255,255,.08);border-top:4px solid var(--accent,#5865f2)}.prev .pbd{display:inline-block;padding:3px 8px;border-radius:5px;background:var(--accent,#5865f2);color:white}.prev .pf{display:flex;justify-content:space-between}.editor-tips{font-size:.78rem;color:var(--mut);margin-top:8px}
+.chart-card{padding:22px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.chart-legend{font-size:.78rem;color:var(--mut)}
+.empty-state{padding:34px;text-align:center}.empty-state .empty-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin:0 auto 12px;background:var(--bg2);font-size:1.5rem}.empty-state p{color:var(--mut);max-width:520px;margin:6px auto 16px}
+
+.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 14px}.section-title h2{margin:0}.section-title>p{font-size:.82rem;margin:0 0 2px}
+.account-card{margin-bottom:20px;padding:18px 20px}.plan-name{display:flex;justify-content:space-between;align-items:center;gap:8px}.plan-name h3{font-size:1.45rem;margin:0}.plan-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;padding:10px;border-radius:12px;background:var(--bg2)}.plan-metrics>div{min-width:0;padding:5px 7px}.plan-metrics small{display:block;color:var(--mut);font-weight:800;font-size:.62rem;letter-spacing:.08em}.plan-metrics b{display:block;font-size:.96rem;line-height:1.3;overflow-wrap:anywhere}.plan ul{min-height:180px}.plan ul li.no{color:var(--mut);opacity:.7}.plan ul li.no:before{content:"–";color:var(--mut)}.plan.max .plan-metrics{background:rgba(255,255,255,.09)}.plan.max .plan-metrics small{color:#c8bce6}.plan.max .plan-metrics b{color:#fff}.plan.max ul li.no{color:#b9aedd}.plan.max .tag{background:#fff;color:#000;border-color:#fff}
+.studio-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}.studio-controls>div{min-width:0}.studio-controls label{margin-top:8px}.prev .pf{gap:12px;flex-wrap:wrap}.prev .pf span:last-child{text-align:right}.dropzone button{position:relative;z-index:1}.dropzone.drag{border-style:solid}
+@media(max-width:560px){.studio-controls{grid-template-columns:1fr}.plan-metrics{gap:3px}.plan-metrics b{font-size:.86rem}.section-title{align-items:flex-start}}
+
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow:auto;padding:9px 10px;border-right:0;border-bottom:1px solid var(--bd)}.side .nav-cap,.side .sp,.side-foot{display:none}.side a.n{white-space:nowrap;padding:8px 10px;font-size:.82rem}.logo{margin:0 8px 0 2px}.logo span{display:inline}.logo b{width:30px;height:30px}.server-config{grid-template-columns:1fr 1fr}.server-config .btn{grid-column:1/-1}.ed{grid-template-columns:1fr;overflow:auto}.ed .ctl{border:0}.ed .stage{padding:22px 14px}.quick-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){main{padding:24px 14px 50px}h1{font-size:1.75rem}.hero-panel{padding:20px}.grid{grid-template-columns:1fr 1fr}.stat{min-height:100px;padding:14px}.stat b{font-size:1.45rem}.quick-grid{grid-template-columns:1fr}.server-config{grid-template-columns:1fr}.server-config .btn{grid-column:auto}.plans{grid-template-columns:1fr}.plan ul{min-height:0}.ed .ctl{padding:17px 15px 32px}.ed .stage{padding:15px 10px}}
+
 @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow:auto;padding:10px}.side .sp,.logo span{display:none}.logo{margin:0 6px}.side a.n{white-space:nowrap}
 .ed{grid-template-columns:1fr;overflow:auto}.ed .ctl{border:0}.ed .stage{padding:16px}.ad{flex-direction:column}}
 </style>
@@ -76,11 +111,11 @@ const FEAT={text_size:'Textgröße',creative_studio:'Creative Studio',private_ad
 const ST={draft:'Entwurf',active:'Aktiv',paused:'Pausiert'};
 const ERR={not_authenticated:'Bitte neu anmelden.',session_expired:'Sitzung abgelaufen – bitte neu anmelden.',csrf_failed:'Sicherheitsprüfung fehlgeschlagen. Seite neu laden.',rate_limited:'Zu viele Anfragen. Kurz warten.',
 plan_images_limit:n=>`Dein Plan erlaubt maximal ${n} Bild(er).`,plan_feature_text_size:'Textgröße gibt es ab GOLD.',plan_feature_creative_studio:'Das Creative Studio gibt es ab DIAMOND.',plan_feature_private_ads:'Private Ads gibt es ab GOLD.',plan_feature_autopublish:'AutoPublish ist nur für MAX.',
-guild_required:'Bitte einen Server wählen.',guild_not_manageable:'Du kannst für diesen Server keine Anzeigen erstellen.',button_needs_label_and_url:'Button braucht Text UND Link.',interval_too_short:n=>`Mindestintervall: ${n} Minuten.`,
-file_too_large:'Datei zu groß (max. 5 MB).',unsupported_type:'Nur PNG, JPG, GIF oder WebP.',media_quota:'Speicherlimit erreicht (30 Bilder).',storage_not_configured:'Bild-Speicher ist noch nicht eingerichtet.',storage_error:'Upload fehlgeschlagen.',
+guild_required:'Bitte einen Server wählen.',guild_not_manageable:'Du kannst für diesen Server keine Anzeigen erstellen.',network_capacity:'Die aktuelle Partner-Netzwerkkapazität reicht für dieses Ziel nicht aus. Wähle eine kleinere Reichweite oder versuche es später erneut.',button_needs_label_and_url:'Button braucht Text UND Link.',interval_too_short:n=>`Mindestintervall: ${n} Minuten.`,cooldown:n=>`Dein Push-Cooldown läuft noch ${Math.ceil(Number(n||0)/60)} Minuten.`,reach_exceeds_plan_limit:n=>`Dein Plan erlaubt für diesen Server maximal ${fmt(n)} Reichweite.`,guild_not_ready:'Dieser Server ist noch nicht vollständig eingerichtet.',bot_not_in_guild:'Der AdVance-Bot ist auf diesem Server noch nicht installiert.',invalid_ad_channel:'Bitte wähle einen gültigen Textkanal.',invalid_admin_role:'Bitte wähle eine gültige Admin-Rolle.',
+file_too_large:'Datei zu groß (max. 5 MB).',unsupported_type:'Nur PNG, JPG, GIF oder WebP.',images_not_owned:'Bitte lade Bilder über den AdVance-Upload hoch.',media_quota:'Speicherlimit erreicht (30 Bilder).',storage_not_configured:'Bild-Speicher ist noch nicht eingerichtet.',storage_error:'Upload fehlgeschlagen.',
 already_on_plan:'Du hast diesen Plan bereits.',no_stripe_customer:'Noch kein Abo vorhanden.',stripe_error:'Stripe-Fehler. Später erneut versuchen.',admin_only:'Nur für Administratoren.',not_found:'Nicht gefunden.'};
 function msg(e){const d=e.detail;if(Array.isArray(d))return 'Eingabe prüfen: '+(d[0]?.msg||'ungültig');const c=typeof d==='object'&&d?d.code:d;if(typeof c!=='string')return e.message||'Fehler';
- const [k,a]=c.split(':'),m=ERR[k];return m?(typeof m==='function'?m(a):m):(typeof d==='object'&&d.message?d.message:c)}
+ const [k,a]=c.split(':'),arg=(typeof d==='object'&&d.retry_after!=null?d.retry_after:a),m=ERR[k];return m?(typeof m==='function'?m(arg):m):(typeof d==='object'&&d.message?d.message:c)}
 function toast(t){const e=document.createElement('div');e.textContent=t;$('#toast').append(e);setTimeout(()=>e.remove(),4500)}
 let ME,CSRF,CFG,G,PLANS;
 async function api(p,o={}){
@@ -98,8 +133,8 @@ const views={};let ADS={},APM={};
 
 /* ---------- Shell ---------- */
 function shell(){
- const items=[['overview','Übersicht'],['ads','Anzeigen'],['private','Private Ads'],['studio','Creative Studio'],['stats','Statistiken'],['account','Konto & Plan']];if(ME.is_admin)items.push(['admin','Admin']);
- $('#app').innerHTML=`<div class="app"><nav class="side"><a class="logo" href="/"><b>AV</b><span>AdVance</span></a>${items.map(i=>`<a class="n" href="#/${i[0]}" data-r="${i[0]}">${i[1]}</a>`).join('')}<div class="sp"></div><div class="mut" style="padding:8px 12px;font-size:.85rem">${esc(ME.username)}<br><span class="pill">${esc(ME.plan_info.name)}</span></div></nav><main id="main"></main></div>`}
+ const items=[['overview','Übersicht','⌂'],['server','Server','▦'],['ads','Anzeigen','◈'],['studio','Creative Studio','✦'],['private','Private Ads','◇'],['autopublish','AutoPublish','↻'],['stats','Statistiken','⌁'],['account','Konto & Pläne','◎']];if(ME.is_admin)items.push(['admin','Admin','⚙']);
+ $('#app').innerHTML=`<div class="app"><nav class="side"><a class="logo" href="/"><b>AV</b><span>AdVance</span></a><div class="nav-cap">Workspace</div>${items.map(i=>`<a class="n" href="#/${i[0]}" data-r="${i[0]}" data-icon="${i[2]}">${i[1]}</a>`).join('')}<div class="sp"></div><div class="side-foot"><div class="profile"><div class="avatar">${esc((ME.username||'A').slice(0,1).toUpperCase())}</div><div class="pmeta"><b>${esc(ME.username)}</b><span class="pill">${esc(ME.plan_info.name)}</span></div><button class="btn s g" data-act="logout" title="Abmelden">↗</button></div></div></nav><main id="main"></main></div>`}
 async function render(){
  const r=(location.hash.replace(/^#\//,'')||'overview').split('?')[0];
  document.querySelectorAll('.side a.n').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
@@ -113,28 +148,56 @@ function chart(d){
  return `<svg class="chart" viewBox="0 0 ${w} ${h+4}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)"/><stop offset="1" stop-color="var(--ac2)"/></linearGradient></defs>${d.map((x,i)=>{const bh=Math.max(3,x.estimated_reach/max*h);return `<rect x="${i*bw+3}" y="${h-bh}" width="${Math.max(2,bw-6)}" height="${bh}" rx="3" fill="url(#g)"><title>${x.day}: ${fmt(x.estimated_reach)} geschätzte Reichweite, ${x.publications} Veröffentlichungen</title></rect>`}).join('')}</svg>`}
 views.overview=async()=>{
  const [s,g]=await Promise.all([api('/api/stats'),api('/api/guilds')]);G=g;
- const ok=g.guilds.some(x=>x.enabled&&!x.banned);
- main(`<h1>Übersicht</h1>${ok?'':`<div class="card warn"><b>Noch kein Server im Netzwerk.</b><br>${CFG.invite_url?`<a href="${esc(CFG.invite_url)}" target="_blank" rel="noopener">Bot einladen</a>, dann `:''}<code>/ad-adchannel</code> und <code>/ad-adminrole</code> ausführen. Mindestens ${g.min_members} Mitglieder nötig.</div>`}
- <div class="grid">${stat('Aktive Anzeigen',fmt(s.active_ads))}${stat('Veröffentlichungen',fmt(s.publications))}${stat('Geschätzte Reichweite',fmt(s.estimated_reach))}${stat('Erreichte Server',fmt(s.servers_reached))}${stat('Klicks',fmt(s.clicks))}${stat('Nächster Push',dur(s.cooldown_remaining_s))}${stat('Heute gepusht',`${s.pushes_today} / ${s.daily_limit??'∞'}`)}${stat('Plan',esc(ME.plan_info.name))}</div>
- <div class="card"><h3>Geschätzte Reichweite (30 Tage)</h3>${chart(s.daily)}</div><p class="mut" style="margin-top:12px;font-size:.85rem">${esc(s.note)} Klicks sind gezählte Button-Klicks.</p>`)};
+ const ready=g.guilds.some(x=>x.enabled&&!x.banned);
+ const memberText=ready?'Dein Netzwerk ist bereit. Behalte Verteilung und Ergebnisse im Blick.':'Verbinde einen Server, richte den Werbekanal ein und starte deine erste Anzeige.';
+ main(`<div class="page-head"><div><div class="eyebrow">AD­VANCE WORKSPACE</div><h1>Übersicht</h1><p class="page-intro">${memberText}</p></div><span class="tag ${ready?'active':'paused'}">${ready?'● Netzwerk verbunden':'○ Setup benötigt'}</span></div>
+ <div class="hero-panel"><div class="eyebrow">YOUR NETWORK</div><h2>${ready?'Your reach is ready to grow.':'Let’s get your server connected.'}</h2><p>${ready?'Create a campaign, publish it across verified partner servers, and follow every placement from one workspace.':'Invite the AdVance bot, choose your ad channel and admin role, then publish your first campaign.'}</p><div class="row">${ready?'<a class="btn" href="#/studio">Create an ad</a>':'<a class="btn" href="#/server">Configure server</a>'}<a class="btn g" href="#/stats">View analytics</a></div></div>
+ <div class="grid">${stat('Active ads',fmt(s.active_ads))}${stat('Publications',fmt(s.publications))}${stat('Estimated reach',fmt(s.estimated_reach))}${stat('Partner servers',fmt(s.servers_reached))}${stat('Clicks',fmt(s.clicks))}${stat('Next push',dur(s.cooldown_remaining_s))}${stat('Pushed today',`${s.pushes_today} / ${s.daily_limit??'∞'}`)}${stat('Current plan',esc(ME.plan_info.name))}</div>
+ <div class="quick-grid"><a class="quick" href="#/server"><b>Server setup ↗</b><span>Manage channels, roles and eligibility.</span></a><a class="quick" href="#/studio"><b>Creative Studio ↗</b><span>Build and preview your next ad.</span></a><a class="quick" href="#/autopublish"><b>AutoPublish ↗</b><span>Manage scheduled publishing (MAX).</span></a></div>
+ <div class="card chart-card"><div class="chart-head"><h3>Reach delivered · last 30 days</h3><span class="chart-legend">Estimated members reached</span></div>${chart(s.daily)}</div><p class="mut" style="margin-top:12px;font-size:.82rem">${esc(s.note)} Clicks are counted button interactions. Estimated reach is not a view or impression count.</p>`)};
+
+
+
+/* ---------- Server configuration ---------- */
+views.server=async()=>{
+ G=await api('/api/guilds');
+ const details=await Promise.all(G.guilds.filter(x=>x.bot_present).map(async x=>[x.guild_id,await api(`/api/guilds/${x.guild_id}/options`).catch(()=>null)]));
+ const opt=Object.fromEntries(details);
+ const cards=G.guilds.map(x=>{
+  const o=opt[x.guild_id];
+  const state=x.banned?'Suspended':!x.bot_present?'Bot not installed':x.enabled?'Ready':'Needs setup';
+  const selects=o?`<div class="server-config"><div><label>Ad channel</label><select id="channel-${x.guild_id}">${o.channels.map(c=>`<option value="${c.id}" ${String(c.id)===String(x.ad_channel_id)?'selected':''}>${esc(c.name)}${c.ready?'':' · missing permissions'}</option>`).join('')}</select></div><div><label>AdVance admin role</label><select id="role-${x.guild_id}">${o.roles.map(r=>`<option value="${r.id}" ${String(r.id)===String(x.admin_role_id)?'selected':''}>${esc(r.name)}</option>`).join('')}</select></div><button class="btn" data-act="saveServer" data-id="${x.guild_id}">Save setup</button></div>`:'';
+  const link=!x.bot_present&&CFG.invite_url?`<a class="btn" href="${esc(CFG.invite_url)}" target="_blank" rel="noopener">Invite AdVance</a>`:'';
+  const problems=(x.problems||[]).length?`<div class="server-problems">${x.problems.map(esc).join(' · ')}</div>`:'';
+  return `<div class="card server-card" data-guild="${x.guild_id}"><div class="server-top"><div><div class="server-title"><b>${esc(x.name)}</b></div><div class="server-meta">${fmt(x.member_count)} members · ${x.guild_id}</div></div><span class="tag ${x.enabled?'active':'paused'}"><i class="status-dot ${x.enabled?'ok':''}"></i>${state}</span></div>${selects||(!x.bot_present?`<p class="mut" style="margin:12px 0">Add the bot to this server to configure the ad channel and role here.</p>`:'<p class="mut" style="margin:12px 0">Setup options are currently unavailable. Try a rescan.</p>')}${problems}${link}</div>`;
+ }).join('');
+ main(`<div class="page-head"><div><div class="eyebrow">NETWORK SETTINGS</div><h1>Server</h1><p class="page-intro">Connect your Discord servers and make sure every required permission is in place.</p></div><button class="btn g" data-act="rescan">↻ Rescan servers</button></div>${cards?`<div class="server-list">${cards}</div>`:`<div class="card empty-state"><div class="empty-icon">▦</div><h3>No servers connected yet</h3><p>Sign in with an account that can manage a Discord server, then invite AdVance to begin setup.</p>${CFG.invite_url?`<a class="btn" href="${esc(CFG.invite_url)}" target="_blank" rel="noopener">Invite AdVance</a>`:''}</div>`}<p class="mut" style="font-size:.82rem;margin-top:16px">Partner servers must have at least ${G.min_members} members, a visible ad channel, and the required bot permissions. The bot rechecks readiness automatically.</p>`);
+};
+
+/* ---------- AutoPublish ---------- */
+views.autopublish=async()=>{
+ if(!has('autopublish')){main(`<div class="page-head"><div><div class="eyebrow">SCHEDULED DISTRIBUTION</div><h1>AutoPublish</h1><p class="page-intro">Automate recurring publishing while respecting your plan cooldown.</p></div></div><div class="card empty-state"><div class="empty-icon">↻</div><h3>AutoPublish is a MAX feature</h3><p>MAX includes scheduled republishing, a one-hour cooldown and all Creative Studio tools.</p><a class="btn" href="#/account">Explore MAX · €7.99/month</a></div>`);return}
+ const [ads,ap]=await Promise.all([api('/api/ads?private=false'),api('/api/autopublish')]);ADS={};ads.forEach(a=>ADS[a.id]=a);APM={};ap.forEach(a=>APM[a.ad_id]=a);
+ main(`<div class="page-head"><div><div class="eyebrow">MAX AUTOMATION</div><h1>AutoPublish</h1><p class="page-intro">Schedule repeat publishing for active public ads. Paused ads will not be republished.</p></div><span class="pill">MAX</span></div><div class="grid">${stat('Scheduled ads',ap.length)}${stat('Running',ap.filter(x=>x.active).length)}${stat('Paused',ap.filter(x=>!x.active).length)}</div>${ads.length?ads.map(adCard).join(''):'<div class="card empty-state"><div class="empty-icon">↻</div><h3>No public ads yet</h3><p>Create an ad in Creative Studio first, then schedule it here.</p><a class="btn" href="#/studio">Create an ad</a></div>'}`);
+};
 
 /* ---------- Anzeigen ---------- */
 async function adsView(priv){
  const [ads,ap,g]=await Promise.all([api('/api/ads?private='+priv),priv?[]:api('/api/autopublish').catch(()=>[]),api('/api/guilds')]);G=g;
  ADS={};ads.forEach(a=>ADS[a.id]=a);APM={};ap.forEach(a=>APM[a.ad_id]=a);
  const locked=priv&&!has('private_ads');
- main(`<div class="row sb"><h1>${priv?'Private Ads':'Anzeigen'}</h1>${locked?'':`<button class="btn" data-act="new" data-priv="${priv}">+ Neue Anzeige</button>`}</div>
+ main(`<div class="page-head"><div><div class="eyebrow">CAMPAIGNS</div><h1>${priv?'Private Ads':'Anzeigen'}</h1><p class="page-intro">${priv?'Keep private campaigns inside your workspace. They are never published to the public network.':'Manage drafts, publications and campaign performance from one place.'}</p></div>${locked?'':`<button class="btn" data-act="new" data-priv="${priv}">+ Neue Anzeige</button>`}</div>
  ${priv?'<p class="mut" style="margin:-8px 0 16px">Private Ads sind nur im Dashboard sichtbar und werden nie im Netzwerk veröffentlicht.</p>':''}
  ${locked?'<div class="card">Private Ads gibt es ab GOLD. <a href="#/account">Plan ansehen</a></div>':ads.length?ads.map(adCard).join(''):'<div class="card mut">Noch keine Anzeigen.</div>'}`)}
 function adCard(a){
  const au=APM[a.id],img=(a.images||[])[0];
  return `<div class="card ad" data-id="${a.id}">${img?`<img class="th" src="${esc(img)}" alt="" data-act="zoom">`:''}<div style="flex:1;min-width:0"><div class="row"><h3 style="overflow-wrap:anywhere">${esc(a.headline)}</h3><span class="tag ${a.status}">${ST[a.status]||a.status}</span>${a.badge?`<span class="tag">${esc(a.badge)}</span>`:''}</div>
- ${a.is_private?'':`<div class="m"><span>${fmt(a.publications)} Veröffentlichungen</span><span>${fmt(a.servers)} Server</span><span>~${fmt(a.estimated_reach)} Reichweite (geschätzt)</span><span>${fmt(a.clicks)} Klicks</span></div>`}
+ ${a.is_private?'<span class="tag">PRIVATE · DASHBOARD ONLY</span>':`<div class="m"><span>Ziel: ${fmt(a.requested_reach||0)}</span><span>${fmt(a.publications)} Veröffentlichungen</span><span>${fmt(a.servers)} Server</span><span>~${fmt(a.estimated_reach)} Reichweite (geschätzt)</span><span>${fmt(a.clicks)} Klicks</span></div>`}
  ${au?`<div class="mut" style="font-size:.85rem;margin-bottom:8px">AutoPublish: alle ${au.interval_minutes} Min · ${au.active?'aktiv':'pausiert'}${au.last_error?` · <span style="color:var(--bad)">${esc(au.last_error)}</span>`:''}</div>`:''}
  <div class="row"><button class="btn s g" data-act="edit">Bearbeiten</button>${a.is_private?'':`<button class="btn s" data-act="publish">Veröffentlichen</button>`}
  ${a.status==='paused'?'<button class="btn s g" data-act="resume">Fortsetzen</button>':a.status==='active'?'<button class="btn s g" data-act="pause">Pausieren</button>':''}
  <button class="btn s g" data-act="dup">Duplizieren</button>
- ${!a.is_private&&has('autopublish')?(au?`<button class="btn s g" data-act="${au.active?'apPause':'apResume'}">Auto ${au.active?'pausieren':'fortsetzen'}</button><button class="btn s g" data-act="apStop">Auto löschen</button>`:'<button class="btn s g" data-act="auto">AutoPublish</button>'):''}
+ ${!a.is_private&&a.status==='active'&&has('autopublish')?(au?`<button class="btn s g" data-act="${au.active?'apPause':'apResume'}">Auto ${au.active?'pausieren':'fortsetzen'}</button><button class="btn s g" data-act="apStop">Auto löschen</button>`:'<button class="btn s g" data-act="auto">AutoPublish</button>'):''}
  <button class="btn s d" data-act="del">Löschen</button></div></div></div>`}
 views.ads=()=>adsView(false);views.private=()=>adsView(true);
 
@@ -143,31 +206,38 @@ views.studio=async()=>{
  G=await api('/api/guilds');
  if(!has('creative_studio')){main(`<h1>Creative Studio</h1><div class="card"><b>Ab DIAMOND verfügbar.</b><ul style="margin:12px 0 16px 18px"><li>Großer Vollbild-Editor mit sofortiger Vorschau</li><li>Fettschrift und Zitat-Stil für die Beschreibung</li><li>Headline oben oder unten</li><li>Bis zu 5 Bilder: verschieben, entfernen, groß ansehen</li></ul><a class="btn" href="#/account">Pläne ansehen</a></div><p class="mut" style="margin-top:12px;font-size:.85rem">In Discord geht es mit <code>/studio</code>.</p>`);return}
  const ads=await api('/api/ads?private=false');ADS={};ads.forEach(a=>ADS[a.id]=a);APM={};
- main(`<div class="row sb"><h1>Creative Studio</h1><button class="btn" data-act="new" data-priv="false">+ Neue Anzeige im Studio</button></div><p class="mut" style="margin:-8px 0 16px">Vollbild-Editor mit Live-Vorschau. Wähle eine Anzeige zum Bearbeiten oder starte eine neue. In Discord öffnest du es mit <code>/studio</code>.</p>${ads.map(adCard).join('')||'<div class="card mut">Noch keine Anzeigen.</div>'}`);
+ main(`<div class="page-head"><div><div class="eyebrow">DESIGN WORKSPACE</div><h1>Creative Studio</h1><p class="page-intro">Build a campaign, fine-tune its look and preview it before it reaches the network. The same tier rules apply in Discord.</p></div><button class="btn" data-act="new" data-priv="false">+ Create campaign</button></div>${ads.map(adCard).join('')||'<div class="card mut">Noch keine Anzeigen.</div>'}`);
  if(location.hash.includes('new=1')){history.replaceState(null,'','#/studio');window._newPriv=false;openEditor(null)}};
 
 /* ---------- Statistiken ---------- */
 views.stats=async()=>{
  const [s,ads]=await Promise.all([api('/api/stats'),api('/api/ads?private=false')]);
- main(`<h1>Statistiken</h1><div class="grid">${stat('Veröffentlichungen',fmt(s.publications))}${stat('Erreichte Server',fmt(s.servers_reached))}${stat('Klicks',fmt(s.clicks))}${stat('Einzelne Klicker',fmt(s.unique_clickers))}</div>
- <div class="card"><h3>Reichweitenentwicklung (30 Tage, geschätzt)</h3>${chart(s.daily)}</div>
+ main(`<div class="page-head"><div><div class="eyebrow">PERFORMANCE</div><h1>Statistiken</h1><p class="page-intro">A transparent view of where your ads were published and how people interacted.</p></div></div><div class="grid">${stat('Veröffentlichungen',fmt(s.publications))}${stat('Erreichte Server',fmt(s.servers_reached))}${stat('Klicks',fmt(s.clicks))}${stat('Einzelne Klicker',fmt(s.unique_clickers))}</div>
+ <div class="card chart-card"><div class="chart-head"><h3>Reach delivered · last 30 days</h3><span class="chart-legend">Estimated audience</span></div>${chart(s.daily)}</div>
  <h2>Pro Anzeige</h2><div class="card" style="overflow:auto"><table><tr><th>Anzeige</th><th>Status</th><th>Veröff.</th><th>Server</th><th>Reichweite (geschätzt)</th><th>Klicks</th></tr>
  ${ads.map(a=>`<tr><td>${esc(a.headline)}</td><td>${ST[a.status]||a.status}</td><td>${fmt(a.publications)}</td><td>${fmt(a.servers)}</td><td>${fmt(a.estimated_reach)}</td><td>${fmt(a.clicks)}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Keine Daten.</td></tr>'}</table></div>
  <p class="mut" style="margin-top:12px;font-size:.85rem">Reichweite = Summe der Mitgliederzahlen der Zielserver (Schätzung, keine echten Aufrufe). Klicks sind echte Button-Klicks.</p>`)};
 
 /* ---------- Konto ---------- */
-const planFeat=p=>[`Reichweite ${p.reach_mult}×`,`Push-Cooldown ${p.cooldown_min>=60&&p.cooldown_min%60===0?p.cooldown_min/60+' Std':p.cooldown_min+' Min'}`,`${p.max_images} Bild${p.max_images>1?'er':''} pro Anzeige`,`Anzeigen/Tag: ${p.daily_ads==null?'unbegrenzt':p.daily_ads}`,...p.features.map(f=>FEAT[f])];
+const cooldownLabel=m=>m===60?'every hour':m%60===0?`every ${m/60} hours`:`every ${m} minutes`;
+const planBullets={
+ free:['Fair Trades network','Standard ad layout','Report button on every ad','No headline size controls','No Private Ads','No AutoPublish'],
+ gold:['Text size: small, normal or large','Private Ads · dashboard only','Up to 2 images per ad','Standard ad layout','No Creative Studio','No AutoPublish'],
+ diamond:['All Gold features','Creative Studio with live preview','Text styles and headline position','Custom accent and CTA colours','Bold keywords and up to 5 gallery images','No AutoPublish'],
+ max:['All Diamond features','AutoPublish on your own schedule','One-hour minimum cooldown','Up to 5 images per ad']
+};
+const planFeat=(k,p)=>planBullets[k]||[];
 views.account=async()=>{
  const [pl,g]=await Promise.all([api('/api/plans'),api('/api/guilds')]);PLANS=pl;G=g;
  const av=ME.avatar?`https://cdn.discordapp.com/avatars/${ME.discord_id}/${ME.avatar}.png?size=96`:'';
- main(`<h1>Konto & Plan</h1><div class="card row">${av?`<img src="${av}" width="56" height="56" style="border-radius:50%" alt="">`:''}<div><b>${esc(ME.username)}</b><br><span class="mut">Plan: ${esc(ME.plan_info.name)}${ME.cancel_at_period_end?` · endet am ${dt(ME.plan_period_end)}`:ME.plan_period_end&&ME.plan!=='free'?` · verlängert am ${dt(ME.plan_period_end)}`:''}${ME.plan_status==='past_due'?' · <b style="color:var(--bad)">Zahlung fehlgeschlagen</b>':''}</span></div><div style="flex:1"></div>${ME.stripe_customer_id?'<button class="btn g" data-act="portal">Abo verwalten</button>':''}<button class="btn g" data-act="logout">Abmelden</button></div>
- <h2>Tarife</h2><div class="plans">${['free','gold','diamond','max'].map(k=>{const p=pl[k],cur=ME.plan===k;
- return `<div class="card plan ${k} ${cur?'cur':''}"><b>${esc(p.name)}</b><div class="pr">${p.price_cents?(p.price_cents/100).toFixed(2).replace('.',',')+' €':'0 €'}<small class="mut" style="font-size:.8rem"> / Monat</small></div><ul>${planFeat(p).map(f=>`<li>✓ ${esc(f)}</li>`).join('')}</ul>
- ${cur?'<button class="btn g" disabled>Aktueller Plan</button>':k==='free'?(ME.plan!=='free'?'<button class="btn g" data-act="portal">Im Billing Portal kündigen</button>':''):`<button class="btn ${k==='max'?'g':''}" data-act="checkout" data-plan="${k}">${ME.plan==='free'?'Upgrade':'Wechseln'}</button>`}</div>`}).join('')}</div>
- <h2>Verbundene Server</h2><div class="card">${G.guilds.length?G.guilds.map(x=>`<div class="row sb" style="padding:8px 0;border-bottom:1px solid var(--bd)"><div><b>${esc(x.name)}</b> <span class="mut">${fmt(x.member_count)} Mitglieder</span>${x.problems&&x.problems.length?`<div class="mut" style="font-size:.82rem">${x.problems.map(esc).join(' · ')}</div>`:''}</div><span class="tag ${x.banned?'':x.enabled?'active':'paused'}">${x.banned?'Gesperrt':x.enabled?'Im Netzwerk':'Nicht aktiv'}</span></div>`).join(''):'<span class="mut">Keine Server gefunden, auf denen du Manage-Server-Rechte hast und der Bot ist.</span>'}
- <p class="mut" style="margin-top:12px;font-size:.85rem">Mitgliederzahl und Einrichtung werden alle 5 Minuten geprüft. Nach Änderungen kannst du sofort neu scannen.</p><p style="margin-top:8px"><button class="btn g" data-act="rescan">Server neu scannen</button></p>
- ${CFG.invite_url?`<p style="margin-top:12px"><a class="btn g" href="${esc(CFG.invite_url)}" target="_blank" rel="noopener">Bot zu einem Server einladen</a></p>`:''}</div>
- <h2>Sicherheit</h2><div class="card mut">Du bist über Discord angemeldet (OAuth2). Sitzungen sind geschützt und laufen automatisch ab. Mit „Abmelden“ beendest du die Sitzung sofort.</div>`)};
+ main(`<div class="page-head"><div><div class="eyebrow">ACCOUNT & BILLING</div><h1>Konto & Pläne</h1><p class="page-intro">Compare reach, publishing limits and creative tools. Your plan is enforced by the AdVance backend and Discord bot.</p></div></div><div class="card row account-card">${av?`<img src="${av}" width="56" height="56" style="border-radius:50%" alt="">`:''}<div><b>${esc(ME.username)}</b><br><span class="mut">Current plan: ${esc(ME.plan_info.name)}${ME.cancel_at_period_end?` · ends ${dt(ME.plan_period_end)}`:ME.plan_period_end&&ME.plan!=='free'?` · renews ${dt(ME.plan_period_end)}`:''}${ME.plan_status==='past_due'?' · <b style="color:var(--bad)">Payment failed</b>':''}</span></div><div style="flex:1"></div>${ME.stripe_customer_id?'<button class="btn g" data-act="portal">Manage subscription</button>':''}<button class="btn g" data-act="logout">Sign out</button></div>
+ <div class="section-title"><div><div class="eyebrow">PLANS</div><h2>More control as your network grows.</h2></div><p class="mut">All tiers include unlimited ads per day.</p></div><div class="plans">${['free','gold','diamond','max'].map(k=>{const p=pl[k],cur=ME.plan===k,price=p.price_cents?new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(p.price_cents/100):'0 €',reach=Number(p.reach_mult).toFixed(1).replace(',','.').replace(/\.0$/,''),ads=p.daily_ads==null?'Unlimited':String(p.daily_ads);
+ return `<div class="card plan ${k} ${cur?'cur':''}">${k==='max'?'<span class="ribbon">FULL AUTOMATION</span>':k==='diamond'?'<span class="ribbon">FOR CREATORS</span>':k==='gold'?'<span class="ribbon">GROWING COMMUNITIES</span>':'<span class="plan-kicker">FAIR TRADES</span>'}<div class="plan-name"><h3>${k==='free'?'Free':k==='max'?'MAX':k[0].toUpperCase()+k.slice(1)}</h3>${cur?'<span class="tag active">Current plan</span>':''}</div><div class="pr">${price}<small class="mut" style="font-size:.8rem"> / month</small></div><div class="plan-metrics"><div><small>REACH</small><b>${reach}×</b></div><div><small>ADS / DAY</small><b>${ads}</b></div><div><small>COOLDOWN</small><b>${cooldownLabel(p.cooldown_min)}</b></div><div><small>IMAGES / AD</small><b>${p.max_images}</b></div></div><ul>${planFeat(k,p).map(f=>`<li class="${f.startsWith('No ')?'no':''}">${esc(f.startsWith('No ')?f.slice(3):f)}</li>`).join('')}</ul>
+ ${cur?'<button class="btn g" disabled>Current plan</button>':k==='free'?(ME.plan!=='free'?'<button class="btn g" data-act="portal">Manage downgrade</button>':'<button class="btn g" disabled>Free forever</button>'):`<button class="btn ${k==='max'?'g':''}" data-act="checkout" data-plan="${k}">${ME.plan==='free'?'Upgrade':'Change plan'}</button>`}</div>`}).join('')}</div>
+ <div class="section-title"><div><div class="eyebrow">CONNECTED NETWORK</div><h2>Verbundene Server</h2></div><a class="btn g s" href="#/server">Manage server setup</a></div><div class="card">${G.guilds.length?G.guilds.map(x=>`<div class="row sb" style="padding:10px 0;border-bottom:1px solid var(--bd)"><div><b>${esc(x.name)}</b> <span class="mut">${fmt(x.member_count)} members</span>${x.problems&&x.problems.length?`<div class="mut" style="font-size:.82rem">${x.problems.map(esc).join(' · ')}</div>`:''}</div><span class="tag ${x.banned?'':x.enabled?'active':'paused'}">${x.banned?'Suspended':x.enabled?'Ready':'Needs setup'}</span></div>`).join(''):'<span class="mut">No servers found. Sign in with an account that can manage a Discord server and invite AdVance.</span>'}
+ <p class="mut" style="margin-top:12px;font-size:.85rem">Member counts and server permissions are rechecked every few minutes. You can trigger an immediate rescan after making changes.</p><p style="margin-top:8px"><button class="btn g" data-act="rescan">Rescan servers</button></p>
+ ${CFG.invite_url?`<p style="margin-top:12px"><a class="btn g" href="${esc(CFG.invite_url)}" target="_blank" rel="noopener">Invite AdVance bot</a></p>`:''}</div>
+ <div class="section-title"><div><div class="eyebrow">ACCOUNT SECURITY</div><h2>Security</h2></div></div><div class="card mut">You are signed in through Discord OAuth2. Your session is protected and expires automatically. Use “Sign out” to end it immediately.</div>`)};
 
 /* ---------- Admin ---------- */
 let ATAB='stats';
@@ -183,51 +253,96 @@ views.admin=async()=>{
  main(`<h1>Admin</h1><div class="tabs">${T.map(t=>`<button class="btn s ${t[0]===ATAB?'':'g'}" data-act="atab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${b}`)};
 
 /* ---------- Creative Studio / Editor ---------- */
-async function upload(f){
- if(f.size>5*1024*1024)throw Object.assign(new Error(),{detail:'file_too_large'});
- const r=await fetch('/api/media',{method:'POST',credentials:'include',headers:{'X-CSRF-Token':CSRF,'Content-Type':f.type||'application/octet-stream'},body:f});
- const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(),{detail:d.detail});return d.url}
+async function upload(f, isPrivate=false){
+ if(!f)throw new Error('Keine Datei ausgewählt.');
+ if(f.size>5*1024*1024)throw Object.assign(new Error('Datei zu groß (max. 5 MB).'),{detail:'file_too_large'});
+ if(!/^image\/(png|jpeg|gif|webp)$/.test(f.type||''))throw Object.assign(new Error('Nur PNG, JPG, GIF oder WebP.'),{detail:'unsupported_type'});
+ const purpose=isPrivate?'private-ad':'network-ad';
+ const r=await fetch('/api/media?purpose='+purpose,{method:'POST',credentials:'include',headers:{'X-CSRF-Token':CSRF,'Content-Type':f.type||'application/octet-stream'},body:f});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(typeof d.detail==='string'?d.detail:'Upload fehlgeschlagen.'),{detail:d.detail});return d.url
+}
+function reachCap(guildId){
+ const g=(G?.guilds||[]).find(x=>String(x.guild_id)===String(guildId));
+ return g?Math.max(1,Math.floor(Number(g.member_count||0)*Number(ME.plan_info.reach_mult||2))):1;
+}
 function previewHtml(E){
  const sz={small:'1rem',normal:'1.25rem',large:'1.75rem'}[E.text_size]||'1.25rem',L=E.layout||{};
- const hd=`<div class="ph" style="font-size:${sz}">${esc(E.headline)||'<span style="opacity:.5">Headline</span>'}</div>`,ds=E.description?`<div class="pd ${L.desc_style||''}">${esc(E.description)}</div>`:'';
+ const accent=/^#[0-9a-f]{6}$/i.test(L.accent_color||'')?L.accent_color:'#5865F2';
+ const hd=`<div class="ph" style="font-size:${sz}">${esc(E.headline)||'<span style="opacity:.5">Headline</span>'}</div>`;
+ const ds=E.description?`<div class="pd ${L.desc_style||''}">${esc(E.description)}</div>`:'';
  const n=E.images.length;
- return `<div class="prev">${E.badge?`<div class="pbd">${esc(E.badge)}</div>`:''}${L.headline_position==='bottom'?ds+hd:hd+ds}${n?`<div class="pi n${Math.min(n,2)}">${E.images.map(u=>`<img src="${esc(u)}" data-act="zoom" alt="">`).join('')}</div>`:''}${E.button_label&&E.button_url?`<span class="pb">${esc(E.button_label)}</span>`:''}<span class="pb">Report</span><div class="pf">Anzeige · AdVance Netzwerk</div></div>`}
+ const reach=E.is_private?'Private campaign':`Target reach · ${fmt(E.requested_reach||0)} members`;
+ return `<div class="prev" style="--accent:${accent};border-top-color:${accent}">${E.badge?`<div class="pbd">${esc(E.badge)}</div>`:''}${L.headline_position==='bottom'?ds+hd:hd+ds}${n?`<div class="pi n${Math.min(n,2)}">${E.images.map(u=>`<img src="${esc(u)}" data-act="zoom" alt="Ad image">`).join('')}</div>`:''}${E.button_label&&E.button_url?`<span class="pb" style="background:${({blurple:'#5865F2',green:'#248046',red:'#DA373C',grey:'#4E5058'})[E.button_color]||accent}">${esc(E.button_label)}</span>`:''}<span class="pb">Report</span><div class="pf"><span>Advertisement · AdVance Network</span><span>${esc(reach)}</span></div></div>`
+}
 function openEditor(ad){
  const plan=ME.plan_info,studio=has('creative_studio'),sizes=has('text_size');
- const E=ad?{id:ad.id,guild_id:ad.guild_id,headline:ad.headline,description:ad.description||'',badge:ad.badge,images:[...(ad.images||[])],button_label:ad.button_label||'',button_url:ad.button_url||'',text_size:ad.text_size||'normal',layout:{...(ad.layout||{})},is_private:ad.is_private}
- :{guild_id:(G.guilds.find(x=>x.enabled)||G.guilds[0]||{}).guild_id||null,headline:'',description:'',badge:null,images:[],button_label:'',button_url:'',text_size:'normal',layout:{},is_private:!!window._newPriv};
+ const defaultGuild=(G.guilds||[]).find(x=>x.enabled&&!x.banned)||{};
+ const initialGuild=ad?.guild_id||defaultGuild.guild_id||null;
+ const cap=reachCap(initialGuild);
+ const E=ad?{id:ad.id,guild_id:ad.guild_id,requested_reach:Number(ad.requested_reach||cap),headline:ad.headline,description:ad.description||'',badge:ad.badge,images:[...(ad.images||[])],button_label:ad.button_label||'',button_url:ad.button_url||'',button_color:ad.button_color||'blurple',text_size:ad.text_size||'normal',layout:{...(ad.layout||{})},is_private:ad.is_private}
+ :{guild_id:initialGuild,requested_reach:cap,headline:'',description:'',badge:null,images:[],button_label:'',button_url:'',button_color:'blurple',text_size:'normal',layout:{desc_style:'normal',headline_position:'top',accent_color:'#5865F2',bold_words:''},is_private:!!window._newPriv};
+ if(!sizes)E.text_size='normal';
+ if(!studio){E.button_color='blurple';E.layout={desc_style:'normal',headline_position:'top',accent_color:'#5865F2',bold_words:''}}
+ else{E.layout={desc_style:'normal',headline_position:'top',accent_color:'#5865F2',bold_words:'',...(E.layout||{})}}
  const ed=document.createElement('div');ed.className='ed';
- ed.innerHTML=`<div class="ctl"><div class="row sb"><h2 style="margin:0">${E.id?'Anzeige bearbeiten':'Neue Anzeige'}</h2><button class="btn s g" id="x">Schließen</button></div>
- ${E.is_private?'<div class="lock">Private Ad – wird nie im Netzwerk veröffentlicht.</div>':`<label>Server</label><select id="gid">${G.guilds.map(x=>`<option value="${x.guild_id}" ${String(x.guild_id)===String(E.guild_id)?'selected':''}>${esc(x.name)}${x.enabled?'':' (nicht aktiv)'}</option>`).join('')}</select>${G.guilds.length?'':'<div class="lock">Kein Server verfügbar. Bot einladen und einrichten.</div>'}`}
- <label>Badge</label><select id="bd"><option value="">Kein Badge</option>${BADGES.map(b=>`<option ${E.badge===b?'selected':''}>${b}</option>`).join('')}</select>
- <label>Headline <span class="mut" id="hc"></span></label><input id="hl" maxlength="80" value="${esc(E.headline)}">
- <label>Beschreibung</label><textarea id="ds" maxlength="500">${esc(E.description)}</textarea>
- <label>Textgröße (Headline)</label><select id="ts" ${sizes?'':'disabled'}><option value="small">Klein</option><option value="normal">Normal</option><option value="large">Groß</option></select>${sizes?'':'<div class="lock">Textgröße gibt es ab GOLD.</div>'}
- <label>Creative Studio</label>${studio?`<select id="dst"><option value="normal">Beschreibung: normal</option><option value="bold">Beschreibung: fett</option><option value="quote">Beschreibung: Zitat</option></select><select id="hp" style="margin-top:8px"><option value="top">Headline oben</option><option value="bottom">Headline unten</option></select>`:'<div class="lock">Fett, Zitat-Stil und Headline-Position gibt es ab DIAMOND.</div>'}
- <label>Bilder <span class="mut" id="ic"></span></label><div class="imgs" id="imgs"></div><div style="margin-top:8px"><input type="file" id="fi" accept="image/png,image/jpeg,image/gif,image/webp" hidden><button class="btn s g" id="up">Bild hochladen</button></div>
- <label>Button-Text (optional)</label><input id="bl" maxlength="32" value="${esc(E.button_label)}"><label>Button-Link (https://)</label><input id="bu" maxlength="300" value="${esc(E.button_url)}" placeholder="https://discord.gg/…">
- <div class="row" style="margin-top:22px"><button class="btn" id="sv">Speichern</button>${E.is_private?'':'<button class="btn g" id="sp">Speichern & veröffentlichen</button>'}</div></div><div class="stage"><div class="mut">Live-Vorschau</div><div id="pv"></div></div>`;
+ const guildOptions=(G.guilds||[]).map(x=>`<option value="${x.guild_id}" ${String(x.guild_id)===String(E.guild_id)?'selected':''} ${(!x.enabled||x.banned)?'disabled':''}>${esc(x.name)} · ${fmt(x.member_count)} members${x.enabled?'':' · not ready'}</option>`).join('');
+ ed.innerHTML=`<div class="ctl"><div class="row sb"><div><div class="eyebrow">AD CREATION</div><h2 style="margin:0">${E.id?'Anzeige bearbeiten':E.is_private?'Private Ad erstellen':'Neue Anzeige erstellen'}</h2></div><button class="btn s g" id="x">Schließen</button></div>
+ ${E.is_private?'<div class="lock">Private Ad · Bleibt in deinem Dashboard und wird niemals im öffentlichen Netzwerk veröffentlicht.</div>':`<label for="gid">Origin server</label><select id="gid">${guildOptions||'<option value="">No connected server</option>'}</select><label for="reach">Target reach <span class="mut" id="reachlimit"></span></label><input id="reach" type="number" min="1" step="1" value="${E.requested_reach}" required><div class="editor-tips">Choose a target up to your plan limit. The final reach can vary slightly depending on available partner capacity.</div>${!G.guilds.some(x=>x.enabled&&!x.banned)?'<div class="lock">No eligible server yet. Configure a server first under <a href="#/server">Server</a>.</div>':''}`}
+ <label for="bd">Badge</label><select id="bd"><option value="">No badge</option>${BADGES.map(b=>`<option value="${b}" ${E.badge===b?'selected':''}>${b}</option>`).join('')}</select>
+ <label for="hl">Headline <span class="mut" id="hc"></span></label><input id="hl" maxlength="80" value="${esc(E.headline)}" placeholder="A clear, memorable headline">
+ <label for="ds">Ad text</label><textarea id="ds" maxlength="500" placeholder="Tell people why they should join">${esc(E.description)}</textarea>
+ <label for="ts">Headline size</label><select id="ts" ${sizes?'':'disabled'}><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select>${sizes?'':'<div class="lock">Headline size controls are included with GOLD and higher.</div>'}
+ <label>Creative Studio</label>${studio?`<div class="studio-controls"><select id="dst"><option value="normal">Description: normal</option><option value="bold">Description: bold</option><option value="quote">Description: quote</option></select><select id="hp"><option value="top">Headline at top</option><option value="bottom">Headline at bottom</option></select></div><div class="studio-controls"><div><label for="accent">Accent colour</label><input id="accent" type="color" value="${esc(E.layout.accent_color||'#5865F2')}" style="height:44px;padding:4px"></div><div><label for="boldwords">Bold keywords</label><input id="boldwords" maxlength="200" value="${esc(E.layout.bold_words||'')}" placeholder="event, giveaway, community"></div></div>`:'<div class="lock">Custom text styles, headline position and brand colours are available with DIAMOND and MAX.</div>'}
+ <label>Images <span class="mut" id="ic"></span></label><div class="dropzone" id="drop"><b>Drop images here</b><span>or choose several files · PNG, JPG, GIF or WebP · max. 5 MB each</span><div style="margin-top:10px"><button class="btn s g" type="button" id="up">Choose images</button></div><input type="file" id="fi" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden><div class="upload-status" id="upload-status" aria-live="polite"></div></div><div class="imgs" id="imgs" style="margin-top:10px"></div>
+ <label for="bl">Button label (optional)</label><input id="bl" maxlength="32" value="${esc(E.button_label)}" placeholder="Join server"><label for="bu">Button link (https://)</label><input id="bu" maxlength="300" value="${esc(E.button_url)}" placeholder="https://discord.gg/…">${studio?'<label for="bc">CTA button colour</label><select id="bc"><option value="blurple">Blurple</option><option value="green">Green</option><option value="red">Red</option><option value="grey">Grey</option></select>':'<div class="lock">Custom CTA button colours are part of Creative Studio (Diamond and MAX).</div>'}
+ <div class="row" style="margin-top:22px"><button class="btn" id="sv">Save draft</button>${E.is_private?'':'<button class="btn g" id="sp">Save & publish</button>'}</div><p class="editor-tips">Your plan limits are checked again by the server before saving or publishing.</p></div><div class="stage"><div class="mut">Live preview · Discord layout</div><div id="pv"></div></div>`;
  document.body.append(ed);document.body.style.overflow='hidden';
- const q=s=>$(s,ed),pv=()=>{q('#pv').innerHTML=previewHtml(E);q('#hc').textContent=E.headline.length+'/80'};
- function imgs(){q('#imgs').innerHTML=E.images.map((u,i)=>`<div><img src="${esc(u)}" data-act="zoom" alt=""><span class="bt"><button data-m="${i}" data-d="-1" title="Nach vorne">←</button><button data-m="${i}" data-d="1" title="Nach hinten">→</button><button data-r="${i}" title="Entfernen">✕</button></span></div>`).join('');
-  q('#ic').textContent=`${E.images.length}/${plan.max_images}`;q('#up').disabled=E.images.length>=plan.max_images;pv()}
+ const q=s=>$(s,ed);let uploading=false;const temporaryUploads=new Set();
+ const pv=()=>{q('#pv').innerHTML=previewHtml(E);q('#hc').textContent=E.headline.length+'/80'};
+ function imgs(){q('#imgs').innerHTML=E.images.map((u,i)=>`<div><img src="${esc(u)}" data-act="zoom" alt="Uploaded ad image"><span class="bt"><button type="button" data-m="${i}" data-d="-1" title="Move left">←</button><button type="button" data-m="${i}" data-d="1" title="Move right">→</button><button type="button" data-r="${i}" title="Remove image">✕</button></span></div>`).join('');q('#ic').textContent=`${E.images.length}/${plan.max_images}`;q('#up').disabled=uploading||E.images.length>=plan.max_images;pv()}
+ function setReachForGuild(){
+  if(E.is_private)return;
+  const max=reachCap(E.guild_id);q('#reach').max=String(max);E.requested_reach=Math.min(Math.max(1,Number(E.requested_reach||max)),max);q('#reach').value=String(E.requested_reach);q('#reachlimit').textContent=`Max. ${fmt(max)} · ${Number(ME.plan_info.reach_mult).toLocaleString('de-DE')}×`;
+ }
  q('#ts').value=E.text_size;if(studio){q('#dst').value=E.layout.desc_style||'normal';q('#hp').value=E.layout.headline_position||'top'}
  const bind=(s,k,f)=>{const el=q(s);if(el)el.oninput=el.onchange=ev=>{f?f(ev.target.value):E[k]=ev.target.value;pv()}};
- bind('#hl','headline');bind('#ds','description');bind('#bl','button_label');bind('#bu','button_url');bind('#ts','text_size');bind('#bd',0,v=>E.badge=v||null);bind('#gid',0,v=>E.guild_id=v);
- if(studio){bind('#dst',0,v=>E.layout.desc_style=v);bind('#hp',0,v=>E.layout.headline_position=v)}
- q('#imgs').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.r!==undefined)E.images.splice(+b.dataset.r,1);else{const i=+b.dataset.m,j=i+ +b.dataset.d;if(j<0||j>=E.images.length)return;[E.images[i],E.images[j]]=[E.images[j],E.images[i]]}imgs()};
- q('#up').onclick=()=>q('#fi').click();
- q('#fi').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;q('#up').disabled=true;try{E.images.push(await upload(f))}catch(e){toast(msg(e))}imgs()};
- const close=()=>{ed.remove();document.body.style.overflow=''};q('#x').onclick=close;
+ bind('#hl','headline');bind('#ds','description');bind('#bl','button_label');bind('#bu','button_url');bind('#ts','text_size');bind('#bd',0,v=>E.badge=v||null);if(q('#bc')){bind('#bc','button_color');q('#bc').value=E.button_color||'blurple'}
+ if(!E.is_private){bind('#gid',0,v=>{E.guild_id=v;setReachForGuild();pv()});bind('#reach',0,v=>{E.requested_reach=Number(v||0);pv()});setReachForGuild()}
+ if(studio){bind('#dst',0,v=>E.layout.desc_style=v);bind('#hp',0,v=>E.layout.headline_position=v);bind('#accent',0,v=>E.layout.accent_color=v);bind('#boldwords',0,v=>E.layout.bold_words=v)}
+ q('#imgs').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.r!==undefined){const removed=E.images.splice(+b.dataset.r,1)[0];if(temporaryUploads.has(removed)){try{await api('/api/media?url='+encodeURIComponent(removed),{method:'DELETE'});temporaryUploads.delete(removed)}catch(e){toast('Unused upload will be cleaned up when you close the editor.')}}}else{const i=+b.dataset.m,j=i+ +b.dataset.d;if(j<0||j>=E.images.length)return;[E.images[i],E.images[j]]=[E.images[j],E.images[i]]}imgs()};
+ async function addFiles(fileList){
+  const files=Array.from(fileList||[]);if(!files.length)return;
+  if(uploading){toast('An upload is already in progress.');return}
+  if(E.images.length>=plan.max_images){toast(`Your plan allows up to ${plan.max_images} images per ad.`);return}
+  uploading=true;imgs();let added=0;const uploadCount=Math.min(files.length,plan.max_images-E.images.length);
+  try{
+   for(const f of files.slice(0,uploadCount)){
+    if(E.images.length>=plan.max_images){toast(`Image limit reached (${plan.max_images}).`);break}
+    q('#upload-status').textContent=`Uploading ${added+1} of ${uploadCount}…`;
+    try{const url=await upload(f,E.is_private);E.images.push(url);temporaryUploads.add(url);added++;imgs()}
+    catch(e){toast(msg(e));break}
+   }
+  }finally{uploading=false;q('#upload-status').textContent=added?`${added} image${added===1?'':'s'} uploaded.`:'';imgs()}
+ }
+ q('#up').onclick=()=>q('#fi').click();q('#fi').onchange=ev=>{const files=ev.target.files;q('#fi').value='';addFiles(files)};
+ const drop=q('#drop');['dragenter','dragover'].forEach(name=>drop.addEventListener(name,ev=>{ev.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(name=>drop.addEventListener(name,ev=>{ev.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',ev=>addFiles(ev.dataTransfer.files));
+ const close=async saved=>{if(!saved){for(const url of [...temporaryUploads]){try{await api('/api/media?url='+encodeURIComponent(url),{method:'DELETE'});temporaryUploads.delete(url)}catch(e){console.warn('Temporary media cleanup failed',e)}}}ed.remove();document.body.style.overflow=''};q('#x').onclick=()=>close(false);
  async function save(pub){
-  const body={guild_id:E.is_private?null:(E.guild_id||null),headline:E.headline.trim(),description:E.description,badge:E.badge||null,images:E.images,button_label:E.button_label.trim()||null,button_url:E.button_url.trim()||null,text_size:E.text_size,layout:studio&&Object.keys(E.layout).length?E.layout:null,is_private:E.is_private};
-  if(!body.headline)return toast('Bitte eine Headline eingeben.');
+  const reach=E.is_private?null:Number(q('#reach')?.value||0);
+  const body={guild_id:E.is_private?null:(E.guild_id?Number(E.guild_id):null),requested_reach:reach,headline:E.headline.trim(),description:E.description,badge:E.badge||null,images:E.images,button_label:E.button_label.trim()||null,button_url:E.button_url.trim()||null,button_color:E.button_color||'blurple',text_size:E.text_size,layout:studio?E.layout:null,is_private:E.is_private};
+  if(!body.headline)return toast('Please enter a headline.');
+  if(!E.is_private&&(!body.guild_id||!Number.isInteger(reach)||reach<1||reach>reachCap(E.guild_id)))return toast('Choose a valid server and target reach within your plan limit.');
+  if(Boolean(body.button_label)!==Boolean(body.button_url))return toast('A button needs both a label and an https:// link.');
+  if(body.button_url&&!/^https:\/\//i.test(body.button_url))return toast('Button links must start with https://.');
   const btns=ed.querySelectorAll('#sv,#sp');btns.forEach(b=>b.disabled=true);
   try{const r=await api(E.id?'/api/ads/'+E.id:'/api/ads',{method:E.id?'PUT':'POST',body});
-   if(pub){try{await api(`/api/ads/${r.id}/publish`,{method:'POST'});toast('Gespeichert – Veröffentlichung gestartet.')}catch(e){toast('Gespeichert. Veröffentlichen nicht möglich: '+msg(e))}}else toast('Gespeichert.');
-   close();render()}catch(e){toast(msg(e));btns.forEach(b=>b.disabled=false)}}
+   if(pub){try{await api(`/api/ads/${r.id}/publish`,{method:'POST'});toast('Saved. Distribution has started in the background.')}catch(e){toast('Saved as draft. Publishing failed: '+msg(e))}}else toast('Ad saved.');
+   temporaryUploads.clear();await close(true);render()
+  }catch(e){toast(msg(e));btns.forEach(b=>b.disabled=false)}
+ }
  q('#sv').onclick=()=>save(false);if(q('#sp'))q('#sp').onclick=()=>save(true);
- imgs()}
+ imgs();pv()
+}
 
 /* ---------- Aktionen ---------- */
 const adId=el=>el.closest('[data-id]').dataset.id;
@@ -243,7 +358,8 @@ const ACT={
  resume:async el=>{await api(`/api/ads/${adId(el)}/resume`,{method:'POST'});render()},
  dup:async el=>{await api(`/api/ads/${adId(el)}/duplicate`,{method:'POST'});toast('Dupliziert (als Entwurf).');render()},
  del:async el=>{if(!confirm('Anzeige endgültig löschen?'))return;await api('/api/ads/'+adId(el),{method:'DELETE'});render()},
- auto:async el=>{const m=ME.plan_info.cooldown_min,v=prompt(`AutoPublish: Intervall in Minuten (mindestens ${m})`,String(Math.max(m,180)));if(!v)return;await api('/api/autopublish',{method:'POST',body:{ad_id:+adId(el),interval_minutes:+v}});toast('AutoPublish gestartet.');render()},
+ auto:async el=>{const m=ME.plan_info.cooldown_min,v=prompt(`AutoPublish: Intervall in Minuten (mindestens ${m})`,String(m));if(!v)return;await api('/api/autopublish',{method:'POST',body:{ad_id:+adId(el),interval_minutes:+v}});toast('AutoPublish gestartet.');render()},
+ saveServer:async el=>{const id=el.dataset.id,channel=$('#channel-'+id)?.value,role=$('#role-'+id)?.value;if(!channel||!role)return toast('Bitte Werbekanal und Admin-Rolle auswählen.');await api(`/api/guilds/${id}/setup`,{method:'POST',body:{channel_id:Number(channel),admin_role_id:Number(role)}});toast('Server-Setup gespeichert. Die Berechtigungen wurden erneut geprüft.');render()},
  apPause:async el=>{await api(`/api/autopublish/${adId(el)}/pause`,{method:'POST'});render()},
  apResume:async el=>{await api(`/api/autopublish/${adId(el)}/resume`,{method:'POST'});render()},
  apStop:async el=>{await api('/api/autopublish/'+adId(el),{method:'DELETE'});render()},

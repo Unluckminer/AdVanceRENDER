@@ -12,10 +12,11 @@ router = APIRouter(prefix="/api/ads")
 
 class AdIn(BaseModel):
     guild_id: int | None = None
+    requested_reach: int | None = Field(default=None, ge=1, le=2147483647)
     headline: str = Field(min_length=1, max_length=MAX_HEADLINE)
     description: str = Field(default="", max_length=MAX_DESCRIPTION)
     badge: str | None = Field(default=None, max_length=24)
-    images: list[str] = []
+    images: list[str] = Field(default_factory=list)
     button_label: str | None = Field(default=None, max_length=32)
     button_url: str | None = Field(default=None, max_length=300)
     button_color: Literal["blurple", "green", "red", "grey"] = "blurple"
@@ -31,8 +32,14 @@ class AdIn(BaseModel):
     @classmethod
     def clean_layout(cls, v):
         if not v: return None
-        ok = {"desc_style": {"normal", "bold", "quote"}, "headline_position": {"top", "bottom"}}
-        return {k: x for k, x in v.items() if k in ok and x in ok[k]} or None
+        out = {}
+        if v.get("desc_style") in {"normal", "bold", "quote"}: out["desc_style"] = v["desc_style"]
+        if v.get("headline_position") in {"top", "bottom"}: out["headline_position"] = v["headline_position"]
+        accent = v.get("accent_color")
+        if isinstance(accent, str) and __import__("re").fullmatch(r"#[0-9A-Fa-f]{6}", accent): out["accent_color"] = accent.upper()
+        bold_words = v.get("bold_words")
+        if isinstance(bold_words, str): out["bold_words"] = bold_words[:200]
+        return out or None
     @field_validator("button_url")
     @classmethod
     def https_btn(cls, v):
@@ -42,8 +49,15 @@ class AdIn(BaseModel):
 async def validate(user, b: AdIn, c):
     plan = PLANS[user["plan"]]
     if len(b.images) > plan["max_images"]: raise HTTPException(403, f"plan_images_limit:{plan['max_images']}")
+    if b.images:
+        urls = list(dict.fromkeys(b.images))
+        owned = await c.fetchval("SELECT count(DISTINCT url) FROM media WHERE owner_id=$1 AND url=ANY($2::text[])", user["discord_id"], urls)
+        if int(owned or 0) != len(urls): raise HTTPException(422, "images_not_owned")
     if b.text_size != "normal" and "text_size" not in plan["features"]: raise HTTPException(403, "plan_feature_text_size")
-    if b.layout and "creative_studio" not in plan["features"]: raise HTTPException(403, "plan_feature_creative_studio")
+    default_layout = {"desc_style": "normal", "headline_position": "top", "accent_color": "#5865F2", "bold_words": ""}
+    if b.layout and b.layout != default_layout and "creative_studio" not in plan["features"]: raise HTTPException(403, "plan_feature_creative_studio")
+    if b.layout == default_layout and "creative_studio" not in plan["features"]: b.layout = None
+    if b.button_color != "blurple" and "creative_studio" not in plan["features"]: raise HTTPException(403, "plan_feature_creative_studio")
     if bool(b.button_label) != bool(b.button_url): raise HTTPException(422, "button_needs_label_and_url")
     if b.is_private:
         if "private_ads" not in plan["features"]: raise HTTPException(403, "plan_feature_private_ads")
@@ -52,9 +66,16 @@ async def validate(user, b: AdIn, c):
         if not b.guild_id: raise HTTPException(422, "guild_required")
         ok = await c.fetchval("SELECT 1 FROM user_guilds ug JOIN guilds g USING (guild_id) WHERE ug.user_id=$1 AND ug.guild_id=$2 AND ug.can_manage AND g.bot_present", user["discord_id"], b.guild_id)
         if not ok: raise HTTPException(403, "guild_not_manageable")
+        origin = await c.fetchrow("SELECT member_count,enabled,banned FROM guilds WHERE guild_id=$1", b.guild_id)
+        if not origin or not origin["enabled"] or origin["banned"]:
+            raise HTTPException(422, "guild_not_ready")
+        max_reach = max(1, int(origin["member_count"] * plan["reach_mult"]))
+        if b.requested_reach is None: b.requested_reach = max_reach
+        if b.requested_reach > max_reach:
+            raise HTTPException(422, f"reach_exceeds_plan_limit:{max_reach}")
 
-COLS = "guild_id,headline,description,badge,images,button_label,button_url,button_color,text_size,layout,is_private"
-def vals(b: AdIn): return [b.guild_id, b.headline, b.description, b.badge, b.images, b.button_label, b.button_url, b.button_color, b.text_size, b.layout, b.is_private]
+COLS = "guild_id,requested_reach,headline,description,badge,images,button_label,button_url,button_color,text_size,layout,is_private"
+def vals(b: AdIn): return [b.guild_id, b.requested_reach, b.headline, b.description, b.badge, b.images, b.button_label, b.button_url, b.button_color, b.text_size, b.layout, b.is_private]
 
 @router.get("")
 async def list_ads(private: bool | None = None, u=Depends(current_user)):
@@ -68,7 +89,7 @@ async def list_ads(private: bool | None = None, u=Depends(current_user)):
 async def create(b: AdIn, u=Depends(current_user)):
     async with db.pool.acquire() as c, c.transaction():
         await validate(u, b, c)
-        r = await c.fetchrow(f"INSERT INTO ads(owner_id,{COLS}) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *", u["discord_id"], *vals(b))
+        r = await c.fetchrow(f"INSERT INTO ads(owner_id,{COLS}) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *", u["discord_id"], *vals(b))
     return ser(r)
 
 @router.put("/{ad_id}")
@@ -77,7 +98,7 @@ async def update(ad_id: int, b: AdIn, u=Depends(current_user)):
         old = await c.fetchrow("SELECT images FROM ads WHERE id=$1 AND owner_id=$2 AND status<>'removed'", ad_id, u["discord_id"])
         if not old: raise HTTPException(404, "not_found")
         await validate(u, b, c)
-        r = await c.fetchrow(f"UPDATE ads SET ({COLS})=($3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) WHERE id=$1 AND owner_id=$2 RETURNING *", ad_id, u["discord_id"], *vals(b))
+        r = await c.fetchrow(f"UPDATE ads SET ({COLS})=($3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) WHERE id=$1 AND owner_id=$2 RETURNING *", ad_id, u["discord_id"], *vals(b))
     await media.cleanup(u["discord_id"], [x for x in old["images"] if x not in b.images])
     return ser(r)
 
@@ -94,10 +115,26 @@ async def _set_status(ad_id, uid, status):
     return {"ok": True}
 
 @router.post("/{ad_id}/pause")
-async def pause(ad_id: int, u=Depends(current_user)): return await _set_status(ad_id, u["discord_id"], "paused")
+async def pause(ad_id: int, u=Depends(current_user)):
+    result = await _set_status(ad_id, u["discord_id"], "paused")
+    await db.pool.execute("UPDATE autopublish SET active=false,last_error='Ad paused' WHERE ad_id=$1 AND user_id=$2", ad_id, u["discord_id"])
+    return result
 
 @router.post("/{ad_id}/resume")
-async def resume(ad_id: int, u=Depends(current_user)): return await _set_status(ad_id, u["discord_id"], "active")
+async def resume(ad_id: int, u=Depends(current_user)):
+    async with db.pool.acquire() as c, c.transaction():
+        row = await c.fetchrow("SELECT * FROM ads WHERE id=$1 AND owner_id=$2 AND status<>'removed'", ad_id, u["discord_id"])
+        if not row: raise HTTPException(404, "not_found")
+        body = AdIn(
+            guild_id=row["guild_id"], requested_reach=row["requested_reach"], headline=row["headline"],
+            description=row["description"], badge=row["badge"], images=row["images"],
+            button_label=row["button_label"], button_url=row["button_url"], button_color=row["button_color"],
+            text_size=row["text_size"], layout=row["layout"], is_private=row["is_private"],
+        )
+        await validate(u, body, c)
+        if body.is_private: raise HTTPException(404, "not_found")
+        await c.execute("UPDATE ads SET status='active' WHERE id=$1 AND owner_id=$2", ad_id, u["discord_id"])
+    return {"ok": True}
 
 @router.post("/{ad_id}/publish")
 async def publish(ad_id: int, u=Depends(current_user)):
@@ -106,6 +143,15 @@ async def publish(ad_id: int, u=Depends(current_user)):
 
 @router.post("/{ad_id}/duplicate")
 async def duplicate(ad_id: int, u=Depends(current_user)):
-    r = await db.pool.fetchrow(f"INSERT INTO ads(owner_id,{COLS}) SELECT owner_id,{COLS} FROM ads WHERE id=$1 AND owner_id=$2 AND status<>'removed' RETURNING *", ad_id, u["discord_id"])
-    if not r: raise HTTPException(404, "not_found")
+    async with db.pool.acquire() as c, c.transaction():
+        old = await c.fetchrow("SELECT * FROM ads WHERE id=$1 AND owner_id=$2 AND status<>'removed'", ad_id, u["discord_id"])
+        if not old: raise HTTPException(404, "not_found")
+        body = AdIn(
+            guild_id=old["guild_id"], requested_reach=old["requested_reach"], headline=old["headline"],
+            description=old["description"], badge=old["badge"], images=old["images"],
+            button_label=old["button_label"], button_url=old["button_url"], button_color=old["button_color"],
+            text_size=old["text_size"], layout=old["layout"], is_private=old["is_private"],
+        )
+        await validate(u, body, c)
+        r = await c.fetchrow(f"INSERT INTO ads(owner_id,{COLS}) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *", u["discord_id"], *vals(body))
     return ser(r)

@@ -31,14 +31,25 @@ async def distribute(p):
     origin = await db.pool.fetchrow("SELECT * FROM guilds WHERE guild_id=$1", ad["guild_id"])
     owner = await db.pool.fetchrow("SELECT plan FROM users WHERE discord_id=$1", ad["owner_id"])
     if not origin or not owner: return
-    target = origin["member_count"] * PLANS[owner["plan"]]["reach_mult"]
+    plan_cap = origin["member_count"] * PLANS[owner["plan"]]["reach_mult"]
+    target = min(int(ad["requested_reach"] or plan_cap), int(plan_cap))
     if REACH_HARD_CAP_FACTOR: target = min(target, origin["member_count"] * REACH_HARD_CAP_FACTOR)
     done = await db.pool.fetchval("SELECT COALESCE(sum(reach),0) FROM publications WHERE push_id=$1 AND status='sent'", p["push_id"])
-    cands = await db.pool.fetch("""SELECT * FROM guilds g WHERE g.enabled AND NOT g.banned AND g.bot_present AND g.guild_id<>$1
-        AND NOT EXISTS (SELECT 1 FROM publications x WHERE x.target_guild_id=g.guild_id AND x.ad_id=$2 AND x.created_at>now()-interval '12 hours')
-        AND NOT EXISTS (SELECT 1 FROM publications x WHERE x.push_id=$3 AND x.target_guild_id=g.guild_id)
-        AND (SELECT count(*) FROM publications x WHERE x.target_guild_id=g.guild_id AND x.status='sent' AND x.created_at>now()-interval '1 day')<$4
-        ORDER BY random() LIMIT 200""", origin["guild_id"], ad["id"], p["push_id"], PER_GUILD_PER_DAY)
+    candidate_ids = p.get("candidate_ids")
+    if candidate_ids:
+        cands = await db.pool.fetch("""SELECT * FROM guilds g WHERE g.guild_id=ANY($5::bigint[])
+            AND g.enabled AND NOT g.banned AND g.bot_present AND g.guild_id<>$1
+            AND NOT EXISTS (SELECT 1 FROM publications x WHERE x.target_guild_id=g.guild_id AND x.ad_id=$2 AND x.created_at>now()-interval '12 hours')
+            AND NOT EXISTS (SELECT 1 FROM publications x WHERE x.push_id=$3 AND x.target_guild_id=g.guild_id)
+            AND (SELECT count(*) FROM publications x WHERE x.target_guild_id=g.guild_id AND x.status='sent' AND x.created_at>now()-interval '1 day')<$4
+            ORDER BY array_position($5::bigint[],g.guild_id)""",
+            origin["guild_id"], ad["id"], p["push_id"], PER_GUILD_PER_DAY, candidate_ids)
+    else:  # Existing queued jobs created before candidate preflight was added.
+        cands = await db.pool.fetch("""SELECT * FROM guilds g WHERE g.enabled AND NOT g.banned AND g.bot_present AND g.guild_id<>$1
+            AND NOT EXISTS (SELECT 1 FROM publications x WHERE x.target_guild_id=g.guild_id AND x.ad_id=$2 AND x.created_at>now()-interval '12 hours')
+            AND NOT EXISTS (SELECT 1 FROM publications x WHERE x.push_id=$3 AND x.target_guild_id=g.guild_id)
+            AND (SELECT count(*) FROM publications x WHERE x.target_guild_id=g.guild_id AND x.status='sent' AND x.created_at>now()-interval '1 day')<$4
+            ORDER BY random() LIMIT 200""", origin["guild_id"], ad["id"], p["push_id"], PER_GUILD_PER_DAY)
     for g in cands:
         if done >= target: break
         done += await send_one(g, ad, p["push_id"])
@@ -49,7 +60,7 @@ HANDLERS = {"distribute": distribute}
 
 async def claim():
     return await db.pool.fetchrow("""UPDATE jobs SET status='running', locked_at=now(), attempts=attempts+1
-        WHERE id=(SELECT id FROM jobs WHERE status='queued' AND run_at<=now() ORDER BY run_at,id FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING *""")
+        WHERE id=(SELECT id FROM jobs WHERE status='queued' AND run_at<=now() ORDER BY run_at,id LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING *""")
 
 async def worker():
     await bot.ready_event.wait()
@@ -74,11 +85,14 @@ async def scheduler():
         try:
             await db.pool.execute("UPDATE jobs SET status='queued', locked_at=NULL WHERE status='running' AND locked_at<now()-interval '5 minutes'")
             async with db.pool.acquire() as c, c.transaction():
-                due = await c.fetch("SELECT * FROM autopublish WHERE active AND next_run<=now() FOR UPDATE SKIP LOCKED LIMIT 20")
+                due = await c.fetch("SELECT * FROM autopublish WHERE active AND next_run<=now() ORDER BY next_run,id LIMIT 20 FOR UPDATE SKIP LOCKED")
                 for a in due:
                     u = await c.fetchrow("SELECT plan FROM users WHERE discord_id=$1", a["user_id"])
                     if not u or "autopublish" not in PLANS[u["plan"]]["features"]:
                         await c.execute("UPDATE autopublish SET active=false, last_error='Plan ohne AutoPublish' WHERE id=$1", a["id"]); continue
+                    ad = await c.fetchrow("SELECT status,is_private FROM ads WHERE id=$1 AND owner_id=$2", a["ad_id"], a["user_id"])
+                    if not ad or ad["is_private"] or ad["status"] != "active":
+                        await c.execute("UPDATE autopublish SET active=false, last_error='Anzeige pausiert oder nicht mehr öffentlich' WHERE id=$1", a["id"]); continue
                     try:
                         await ads_svc.enqueue_push(a["user_id"], a["ad_id"], "auto")
                         await c.execute("UPDATE autopublish SET last_run=now(), last_error=NULL, next_run=now()+make_interval(mins => $2) WHERE id=$1", a["id"], a["interval_minutes"])
@@ -89,6 +103,10 @@ async def scheduler():
             if tick % 10 == 0:  # ca. alle 5 Min (Mitgliederzahlen aktuell halten)
                 for g in list(bot.guilds): await refresh_guild(g)
                 await db.pool.execute("DELETE FROM sessions WHERE expires_at<now()")
+            if tick % 20 == 0:  # ca. alle 10 Min; löscht nur ungenutzte Uploads älter als 24h
+                from .api.media import cleanup_orphans
+                removed = await cleanup_orphans()
+                if removed: log.info("cleaned up %s abandoned media uploads", removed)
         except Exception:
             log.exception("scheduler error")
         await asyncio.sleep(30)
