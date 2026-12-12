@@ -10,6 +10,8 @@ from ..utils import ser
 
 router = APIRouter()
 D = "https://discord.com/api/v10"
+# Callback immer auf der Website-Domain (Cookie-Domain muss zum Login-Start passen), egal was DISCORD_REDIRECT_URI sagt
+CALLBACK = (FRONTEND_URL + "/auth/callback") if FRONTEND_URL else REDIRECT_URI
 def fail(code): return RedirectResponse(f"{FRONTEND_URL}/?error={code}")
 COOKIE_OPTS = dict(httponly=True, secure=True, samesite="none", path="/")
 
@@ -18,7 +20,7 @@ async def login(request: Request, cf: str = ""):
     if TURNSTILE_SECRET_KEY and not await verify_turnstile(cf, client_ip(request)):
         return fail("turnstile_failed")
     state = secrets.token_urlsafe(24)
-    url = "https://discord.com/oauth2/authorize?" + urlencode({"client_id": CLIENT_ID, "redirect_uri": REDIRECT_URI, "response_type": "code", "scope": "identify guilds", "state": state, "prompt": "none"})
+    url = "https://discord.com/oauth2/authorize?" + urlencode({"client_id": CLIENT_ID, "redirect_uri": CALLBACK, "response_type": "code", "scope": "identify guilds", "state": state, "prompt": "none"})
     r = RedirectResponse(url); r.set_cookie("adv_state", state, max_age=600, **COOKIE_OPTS); return r
 
 @router.get("/auth/callback")
@@ -26,7 +28,7 @@ async def callback(request: Request, code: str = "", state: str = "", error: str
     if error: return fail("login_cancelled")
     if not code or not state or state != request.cookies.get("adv_state"): return fail("invalid_state")
     async with httpx.AsyncClient(timeout=10) as c:
-        t = await c.post(f"{D}/oauth2/token", data={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET, "grant_type": "authorization_code", "code": code, "redirect_uri": REDIRECT_URI})
+        t = await c.post(f"{D}/oauth2/token", data={"client_id": CLIENT_ID, "client_secret": CLIENT_SECRET, "grant_type": "authorization_code", "code": code, "redirect_uri": CALLBACK})
         if t.status_code != 200: return fail("oauth_failed")
         h = {"Authorization": "Bearer " + t.json()["access_token"]}
         me = (await c.get(f"{D}/users/@me", headers=h)).json()
