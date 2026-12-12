@@ -17,7 +17,7 @@ async def enqueue_push(user_id: int, ad_id: int, source="manual") -> dict:
         if source == "auto" and ad["status"] == "paused": raise PushError("paused", "Anzeige pausiert.")
         g = await c.fetchrow("SELECT * FROM guilds WHERE guild_id=$1", ad["guild_id"]) if ad["guild_id"] else None
         if not g or not g["enabled"] or g["banned"] or not g["bot_present"]:
-            raise PushError("guild_not_eligible", "Ursprungsserver erfuellt die Voraussetzungen nicht (/ad-adchannel, /ad-adminrole, 51+ Mitglieder).")
+            raise PushError("guild_not_eligible", "Ursprungsserver erfuellt die Voraussetzungen nicht (/ad-adchannel, /ad-adminrole, 1+ Mitglieder).")
         plan = PLANS[user["plan"]]
         last = await c.fetchval("SELECT max(created_at) FROM push_log WHERE user_id=$1", user_id)
         if last:
